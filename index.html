@@ -292,8 +292,12 @@ const CFG=window.NOMHOOD||{};
 const REAL=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase);
 const NAME_OK=n=>/^[\p{L}\p{N}._-]{2,16}$/u.test(n);
 const NAME_RULE='Takma ad 2–16 karakter olsun: harf, rakam, nokta, tire ya da alt çizgi.';
+const withTimeout=(p,ms=20000)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('nomhood-timeout')),ms))]);
 function trErr(e){
+  console.error('[nomhood]',e);
   const m=String(e?.message||e||'');
+  if(/nomhood-timeout/.test(m))return 'Sunucu yanıt vermedi. Bağlantını kontrol edip tekrar dene.';
+  if(/row-level security|permission denied/i.test(m))return 'Sunucu bu işleme izin vermedi ('+m+').';
   if(/Invalid login credentials/i.test(m))return 'E-posta ya da şifre yanlış.';
   if(/already registered|already been registered|already exists/i.test(m))return 'Bu e-postayla zaten hesap var. Giriş yap.';
   if(/Email not confirmed/i.test(m))return 'E-postanı henüz onaylamadın. Gelen kutundaki linke tıkla.';
@@ -318,7 +322,7 @@ function supaApi(){
       const [p,q,b]=await Promise.all([sb.from('profiles').select('*'),sb.from('posts').select('*').order('created_at',{ascending:false}).limit(500),sb.from('book_entries').select('user_id,post_id')]);
       return {profiles:ok(p).map(fromProfile),posts:ok(q).map(fromPost),books:ok(b)};
     },
-    async createProfile(id,f){return fromProfile(ok(await sb.from('profiles').insert({id,name:f.name,bio:f.bio,av:f.av}).select().single()))},
+    async createProfile(id,f){return fromProfile(ok(await sb.from('profiles').upsert({id,name:f.name,bio:f.bio,av:f.av}).select().single()))},
     async updateProfile(id,f){return fromProfile(ok(await sb.from('profiles').update({name:f.name,bio:f.bio,av:f.av}).eq('id',id).select().single()))},
     async addPost(uid,f){return fromPost(ok(await sb.from('posts').insert({user_id:uid,title:f.title,dish:f.dish,photo_url:f.photo||null,ingredients:f.ing,steps:f.steps}).select().single()))},
     async deletePost(id){ok(await sb.from('posts').delete().eq('id',id))},
@@ -477,7 +481,7 @@ const V={
     const tones=sp==='insan'?SKIN:sp==='kedi'?FUR:CREC,toneLab=sp==='insan'?'Ten':sp==='kedi'?'Kürk':'Renk';
     const eyesOpts=sp==='yaratik'?[['tek','Tek göz'],['iki','İki göz'],['uc','Üç göz']]:[['nokta','Nokta'],['buyuk','Büyük'],['mutlu','Mutlu']];
     return `<div class="col wide"><h1 class="vt">${onboard?'Avatarını yap':'Avatarın'}</h1>${onboard?'<p class="note" style="margin-top:6px">Mahallede seni bu karakter temsil edecek. Sonra istediğin zaman değiştirebilirsin.</p>':''}
-    <div class="ave"><div class="avp"><div class="stage" style="width:100%;height:240px;padding-bottom:16px" id="avstage">${pxsvg(compose(d),9,'Avatar önizlemesi')}</div><button class="btn ghost" data-act="random">Rastgele</button><button class="btn pri" data-act="saveav">${onboard?'Mahalleye gir':'Kaydet'}</button></div>
+    <div class="ave"><div class="avp"><div class="stage" style="width:100%;height:240px;padding-bottom:16px" id="avstage">${pxsvg(compose(d),9,'Avatar önizlemesi')}</div><button class="btn ghost" data-act="random">Rastgele</button><button class="btn pri" data-act="saveav">${onboard?'Mahalleye gir':'Kaydet'}</button><p id="av-err" class="err" role="alert" hidden></p></div>
     <div><label class="f" for="av-name">Takma ad <small>2–16 karakter, boşluksuz</small></label><input id="av-name" class="t" type="text" maxlength="16" autocomplete="nickname" value="${esc(d.name)}"><label class="f" for="av-bio">Hakkında <small>isteğe bağlı</small></label><input id="av-bio" class="t" type="text" maxlength="60" value="${esc(d.bio)}" placeholder="ör. Hafta sonları fırın başındayım">
     <div class="grp" style="margin-top:16px"><h3>Tür</h3><div class="sp">${spec('insan','İnsan')}${spec('kedi','Kedi')}${spec('yaratik','Yaratık')}</div></div>
     <div class="grp"><h3>Vücut</h3><div class="ol"><span>${toneLab}</span>${sw('tone',tones,toneLab)}</div>${sp!=='yaratik'?`<div class="ol"><span>Tip</span>${chip('body','ince','İnce')}${chip('body','orta','Orta')}${chip('body','genis','Geniş')}</div>`:''}${sp==='kedi'?`<div class="ol"><span>Desen</span>${chip('pat','duz','Düz')}${chip('pat','cizgili','Çizgili')}</div>`:''}</div>
@@ -485,6 +489,7 @@ const V={
     ${sp==='insan'?`<div class="grp"><h3>Saç</h3><div class="ol"><span>Model</span>${chip('hair','kisa','Kısa')}${chip('hair','topuz','Topuz')}${chip('hair','uzun','Uzun')}${chip('hair','kivircik','Kıvırcık')}${chip('hair','kel','Kel')}</div><div class="ol"><span>Renk</span>${sw('hc',HAIRC,'Saç rengi')}</div></div>`:''}
     <div class="grp"><h3>Kıyafet</h3><div class="ol"><span>${sp==='kedi'?'Önlük':sp==='yaratik'?'Kuşak':'Üst'}</span>${sw('top',SHIRT,'Kıyafet rengi')}</div>${sp==='insan'?`<div class="ol"><span>Alt</span>${sw('bottom',PANTS,'Alt rengi')}</div>`:''}</div>
     <div class="grp"><h3>Aksesuar</h3><div class="ol"><span>Şapka</span>${chip('hat','yok','Yok')}${chip('hat','asci','Aşçı şapkası')}${chip('hat','bere','Bere')}${chip('hat','kulaklik','Kulaklık')}</div><div class="ol"><span>Gözlük</span>${chip('gl','yok','Yok')}${chip('gl','yuvarlak','Yuvarlak')}${chip('gl','gunes','Güneş')}</div></div>
+    <button class="btn pri wide" style="margin-top:18px" data-act="saveav">${onboard?'Mahalleye gir':'Kaydet'}</button>
     </div></div></div>`;
   }
 };
@@ -521,15 +526,18 @@ function randomAv(){
 const avKeys=['sp','tone','body','hair','hc','eyes','mouth','top','bottom','hat','gl','pat'];
 async function saveAv(){
   if(busy)return;
-  const name=draft.name.trim(),bio=draft.bio.trim();
-  if(!NAME_OK(name)){toast(NAME_RULE);$('#av-name')?.focus();return}
+  const name=draft.name.trim(),bio=draft.bio.trim(),errEl=$('#av-err');
+  const fail=m=>{if(errEl){errEl.textContent=m;errEl.hidden=false}toast(m)};
+  if(errEl)errEl.hidden=true;
+  if(!NAME_OK(name)){fail(NAME_RULE);$('#av-name')?.focus();return}
   const f={name,bio,av:Object.fromEntries(avKeys.map(k=>[k,draft[k]]))};
-  busy=true;const b=document.querySelector('[data-act=saveav]');if(b)b.disabled=true;
+  const btns=[...document.querySelectorAll('[data-act=saveav]')],label=btns[0]?.textContent;
+  busy=true;btns.forEach(b=>{b.disabled=true;b.textContent='Kaydediliyor…'});
   try{
-    if(me()){upsertProfile(await api.updateProfile(S.session,f));go('me');toast('Profil kaydedildi')}
-    else{const p=await api.createProfile(S.session,f);upsertProfile(p);onboard=false;go('feed');toast(`Hoş geldin, ${p.name}`)}
-  }catch(e){toast(trErr(e))}
-  finally{busy=false;const b2=document.querySelector('[data-act=saveav]');if(b2)b2.disabled=false}
+    if(me()){upsertProfile(await withTimeout(api.updateProfile(S.session,f)));busy=false;go('me');toast('Profil kaydedildi')}
+    else{const p=await withTimeout(api.createProfile(S.session,f));upsertProfile(p);onboard=false;busy=false;go('feed');toast(`Hoş geldin, ${p.name}`)}
+  }catch(e){fail(trErr(e));btns.forEach(b=>{b.disabled=false;b.textContent=label})}
+  finally{busy=false}
 }
 
 /* ---------- modal: recipe + share */
@@ -574,7 +582,7 @@ async function toggleBook(pid){
   const has=DB.books.some(b=>b.user_id===m.id&&b.post_id===pid);
   const set=on=>{DB.books=DB.books.filter(b=>!(b.user_id===m.id&&b.post_id===pid));if(on)DB.books.push({user_id:m.id,post_id:pid});refreshUI(pid)};
   set(!has);
-  try{if(has)await api.removeBook(m.id,pid);else await api.addBook(m.id,pid);toast(has?'Kitabından çıkarıldı':'Tarif kitabına eklendi')}
+  try{if(has)await withTimeout(api.removeBook(m.id,pid));else await withTimeout(api.addBook(m.id,pid));toast(has?'Kitabından çıkarıldı':'Tarif kitabına eklendi')}
   catch(e){set(has);toast(trErr(e))}
 }
 function delPost(id){
@@ -592,8 +600,8 @@ async function submitShare(f){
   if(!dish&&!tmpPhoto)return formErr('Bir çizim seç ya da fotoğraf yükle.');
   const btn=f.querySelector('button[type=submit]');busy=true;btn.disabled=true;btn.textContent='Paylaşılıyor…';
   try{
-    const photo=tmpPhoto?await api.uploadPhoto(S.session,tmpPhoto):null;
-    const p=await api.addPost(S.session,{title,dish:dish||'meyve',photo,ing:lines($('#f-ing').value),steps:lines($('#f-steps').value)});
+    const photo=tmpPhoto?await withTimeout(api.uploadPhoto(S.session,tmpPhoto),60000):null;
+    const p=await withTimeout(api.addPost(S.session,{title,dish:dish||'meyve',photo,ing:lines($('#f-ing').value),steps:lines($('#f-steps').value)}));
     DB.posts.unshift(p);tmpPhoto=null;closeModal();
     if(S.view!=='feed'&&S.view!=='map')go('feed');else{render(true);if(S.view==='feed')$('#main').scrollTop=0}
     toast('Paylaşıldı');
@@ -679,8 +687,8 @@ async function authSubmit(){
   if(pass.length<6)return err('Şifre en az 6 karakter olmalı.');
   const btn=$('#af button[type=submit]');busy=true;btn.disabled=true;
   try{
-    if(up){const r=await api.signUp(email,pass,name);if(r.needsConfirm){authMode='login';renderAuth('Onay e-postası gönderdik. E-postandaki linke tıkla, sonra buradan giriş yap.');return}}
-    else await api.signIn(email,pass);
+    if(up){const r=await withTimeout(api.signUp(email,pass,name));if(r.needsConfirm){authMode='login';renderAuth('Onay e-postası gönderdik. E-postandaki linke tıkla, sonra buradan giriş yap.');return}}
+    else await withTimeout(api.signIn(email,pass));
     try{localStorage.setItem('nh-has-account','1')}catch(e){}
     busy=false;await afterLogin();
   }catch(e){err(trErr(e))}
@@ -688,7 +696,7 @@ async function authSubmit(){
 }
 async function afterLogin(){
   const s=await api.session();if(!s){showAuth();return}
-  S.session=s.id;await reload();$('#auth').hidden=true;
+  S.session=s.id;await withTimeout(reload());$('#auth').hidden=true;
   if(!me()){onboard=true;draft={...randomAv(),name:s.name||'',bio:''};S.view='avatar';S.arg=null;render();$('#main').scrollTop=0}
   else{if(S.view==='avatar')S.view='feed';render()}
 }
