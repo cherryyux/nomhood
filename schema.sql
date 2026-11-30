@@ -22,10 +22,16 @@ create table if not exists public.posts (
   title text not null check (char_length(title) between 1 and 80),
   dish text not null default 'meyve',
   photo_url text,
+  pixel_url text,
+  cover text not null default 'photo' check (cover in ('photo', 'pixel')),
   ingredients text[] not null default '{}',
   steps text[] not null default '{}',
   created_at timestamptz not null default now()
 );
+-- (eski kurulumlar için) yeni sütunlar
+alter table public.posts add column if not exists pixel_url text;
+alter table public.posts add column if not exists cover text not null default 'photo';
+
 create index if not exists posts_created on public.posts (created_at desc);
 
 -- TARİF KİTABI: başkalarından kitaba eklenen tarifler

@@ -127,7 +127,19 @@ textarea.t{resize:vertical}
 .dp:has(:focus-visible),.upload:has(:focus-visible){outline:3px solid var(--pri);outline-offset:2px}
 .vh{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .upload{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:1.5px dashed var(--line);border-radius:12px;cursor:pointer;font-weight:600}
-#f-prev{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:8px}
+#f-prev{display:none}
+img.pix{image-rendering:crisp-edges;image-rendering:pixelated}
+.covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.cov{position:relative;display:flex;flex-direction:column;gap:6px;padding:8px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font-size:14px;font-weight:600}
+.cov:has(:checked){border-color:var(--pri);background:var(--pri-soft)}
+.cov:has(:focus-visible){outline:3px solid var(--pri);outline-offset:2px}
+.cov img{width:100%;height:150px;object-fit:contain;border-radius:10px;background:#15151a}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.duo figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#15151a}
+.duo img.fg{display:block;width:100%;height:340px;object-fit:contain;position:relative}
+.duo img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.6);transform:scale(1.15)}
+.duo figcaption{position:absolute;left:8px;bottom:8px;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700}
+@media(max-width:600px){.duo img.fg{height:240px}}
 .err{color:#b3261e;font-weight:700;margin:10px 0 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:50;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:16px;background:#1f1f1f;color:#fff;font-weight:700;transition:.2s}
 .okmsg{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--pri-soft);color:var(--pri-ink);font-weight:600}
@@ -252,7 +264,9 @@ const DISH={
 for(const d of Object.values(DISH))d.g=rows2g(d.r,d.p);
 const dishBg=p=>p.photo?'#eee':(DISH[p.dish]||DISH.meyve).bg;
 const dishImg=(p,s)=>p.photo?`<img src="${esc(p.photo)}" alt="">`:pxsvg((DISH[p.dish]||DISH.meyve).g,s);
-const photoImgs=p=>`<img class="bg" src="${esc(p.photo)}" alt="" aria-hidden="true"><img class="fg" src="${esc(p.photo)}" alt="${esc(p.title)}">`;
+function pixelate(src){return new Promise((res,rej)=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{try{const W=36,H=Math.max(14,Math.min(56,Math.round(W*img.height/img.width))),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H),a=d.data;for(let i=0;i<a.length;i+=4){for(let k=0;k<3;k++)a[i+k]=Math.round(Math.round(a[i+k]/255*5)/5*255);a[i+3]=255}x.putImageData(d,0,0);res(c.toDataURL('image/png'))}catch(e){rej(e)}};img.onerror=rej;img.src=src})}
+const pixCover=p=>!!(p.photo&&p.pixel&&p.cover==='pixel');
+const photoImgs=(p,pix)=>`<img class="bg" src="${esc(p.photo)}" alt="" aria-hidden="true"><img class="fg${pix?' pix':''}" src="${esc(pix?p.pixel:p.photo)}" alt="${esc(p.title)}">`;
 /* one format for lists, however they were typed: drop bullets, numbers and heading lines */
 const LIST_HEADS=new Set(['malzemeler','malzeme','malzeme listesi','yapılışı','yapılış','yapılişi','hazırlanışı','hazırlanış','tarif','ingredients','ingredient','steps','step','instructions','directions','method','preparation','ıngredıents','ınstructıons','dırectıons','preparatıon']);
 function cleanLine(t){let x=String(t).trim(),prev;do{prev=x;x=x.replace(/^(?:[-–—•·*●▪◦○‣⁃►▶✓✔☐☑>]+\s*|\(?\d{1,2}\s*[.)]\s+|\d{1,2}\s*[-–:]\s+|\[\s?[xX]?\s?\]\s*)/,'').trim()}while(x!==prev);return x}
@@ -279,7 +293,7 @@ const DEMO_BOOK={deniz:['p5','p9'],ayse:['p7','p8'],mert:['p1','p6'],elif:['p5']
 /* ---------- data: one in-memory cache filled from the backend */
 const S={session:null,view:'feed',arg:null,bookTab:'all',profTab:'posts',bq:''};
 const DB={profiles:[],posts:[],books:[]};
-let draft=null,onboard=false,tmpPhoto=null,editId=null,keepPhoto=null,authMode='signup',busy=false,modalPid=null;
+let draft=null,onboard=false,tmpPhoto=null,tmpPixel=null,editId=null,keepPhoto=null,keepPixel=null,authMode='signup',busy=false,modalPid=null;
 const me=()=>DB.profiles.find(p=>p.id===S.session)||null;
 const users=()=>DB.profiles;
 const userById=id=>DB.profiles.find(u=>u.id===id)||{id,name:'?',bio:'',av:AV({}),spot:0};
@@ -313,12 +327,13 @@ function trErr(e){
   if(/Email not confirmed/i.test(m))return 'E-postanı henüz onaylamadın. Gelen kutundaki linke tıkla.';
   if(/least 6|Password should/i.test(m))return 'Şifre en az 6 karakter olmalı.';
   if(/rate limit|too many|security purposes/i.test(m))return 'Çok fazla deneme oldu. Biraz bekleyip tekrar dene.';
+  if(/pixel_url|'cover'|cover column/i.test(m))return 'Veritabanı güncellemesi eksik: Supabase SQL Editor\'da guncelleme.sql dosyasını çalıştır.';
   if(/profiles_name_lower|duplicate key/i.test(m))return 'Bu takma ad alınmış, başka bir tane dene.';
   if(/Failed to fetch|NetworkError|Load failed/i.test(m))return 'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.';
   return 'Bir şey ters gitti: '+m;
 }
 const fromProfile=r=>({id:r.id,name:r.name,bio:r.bio||'',av:{...AV({}),...(r.av||{})},spot:r.spot??0,demo:!!r.is_demo});
-const fromPost=r=>({id:r.id,uid:r.user_id,title:r.title,dish:r.dish,photo:r.photo_url||null,ing:tidy(r.ingredients),steps:tidy(r.steps),t:Date.parse(r.created_at)});
+const fromPost=r=>({id:r.id,uid:r.user_id,title:r.title,dish:r.dish,photo:r.photo_url||null,pixel:r.pixel_url||null,cover:r.cover||'photo',ing:tidy(r.ingredients),steps:tidy(r.steps),t:Date.parse(r.created_at)});
 function supaApi(){
   const sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
   const ok=({data,error})=>{if(error)throw error;return data};
@@ -334,12 +349,12 @@ function supaApi(){
     },
     async createProfile(id,f){return fromProfile(ok(await sb.from('profiles').upsert({id,name:f.name,bio:f.bio,av:f.av}).select().single()))},
     async updateProfile(id,f){return fromProfile(ok(await sb.from('profiles').update({name:f.name,bio:f.bio,av:f.av}).eq('id',id).select().single()))},
-    async addPost(uid,f){return fromPost(ok(await sb.from('posts').insert({user_id:uid,title:f.title,dish:f.dish,photo_url:f.photo||null,ingredients:f.ing,steps:f.steps}).select().single()))},
-    async updatePost(id,f){return fromPost(ok(await sb.from('posts').update({title:f.title,dish:f.dish,photo_url:f.photo||null,ingredients:f.ing,steps:f.steps}).eq('id',id).select().single()))},
+    async addPost(uid,f){return fromPost(ok(await sb.from('posts').insert({user_id:uid,title:f.title,dish:f.dish,photo_url:f.photo||null,pixel_url:f.pixel||null,cover:f.cover||'photo',ingredients:f.ing,steps:f.steps}).select().single()))},
+    async updatePost(id,f){return fromPost(ok(await sb.from('posts').update({title:f.title,dish:f.dish,photo_url:f.photo||null,pixel_url:f.pixel||null,cover:f.cover||'photo',ingredients:f.ing,steps:f.steps}).eq('id',id).select().single()))},
     async deletePost(id){ok(await sb.from('posts').delete().eq('id',id))},
     async addBook(uid,pid){ok(await sb.from('book_entries').insert({user_id:uid,post_id:pid}))},
     async removeBook(uid,pid){ok(await sb.from('book_entries').delete().eq('user_id',uid).eq('post_id',pid))},
-    async uploadPhoto(uid,dataUrl){const blob=await (await fetch(dataUrl)).blob(),path=`${uid}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;ok(await sb.storage.from('photos').upload(path,blob,{contentType:'image/jpeg'}));return sb.storage.from('photos').getPublicUrl(path).data.publicUrl},
+    async uploadPhoto(uid,dataUrl){const png=dataUrl.startsWith('data:image/png'),blob=await (await fetch(dataUrl)).blob(),path=`${uid}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${png?'png':'jpg'}`;ok(await sb.storage.from('photos').upload(path,blob,{contentType:png?'image/png':'image/jpeg'}));return sb.storage.from('photos').getPublicUrl(path).data.publicUrl},
     onSignedOut(fn){sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')fn()})}
   };
 }
@@ -362,8 +377,8 @@ function localApi(){
     async loadAll(){await wait();return clone({profiles:st.profiles,posts:[...st.posts].sort((a,b)=>b.t-a.t).map(p=>({...p,ing:tidy(p.ing),steps:tidy(p.steps)})),books:st.books})},
     async createProfile(id,f){await wait();if(dupName(f.name,id))throw new Error('duplicate key profiles_name_lower');const p={id,name:f.name,bio:f.bio,av:f.av,spot:Math.max(-1,...st.profiles.map(p=>p.spot))+1};st.profiles.push(p);save();return clone(p)},
     async updateProfile(id,f){await wait();if(dupName(f.name,id))throw new Error('duplicate key profiles_name_lower');const p=st.profiles.find(p=>p.id===id);Object.assign(p,{name:f.name,bio:f.bio,av:f.av});save();return clone(p)},
-    async addPost(uid,f){await wait();const p={id:'m'+newId(),uid,title:f.title,dish:f.dish,photo:f.photo||null,ing:f.ing,steps:f.steps,t:Date.now()};st.posts.push(p);save();return clone(p)},
-    async updatePost(id,f){await wait();const p=st.posts.find(p=>p.id===id);Object.assign(p,{title:f.title,dish:f.dish,photo:f.photo||null,ing:f.ing,steps:f.steps});save();return clone(p)},
+    async addPost(uid,f){await wait();const p={id:'m'+newId(),uid,title:f.title,dish:f.dish,photo:f.photo||null,pixel:f.pixel||null,cover:f.cover||'photo',ing:f.ing,steps:f.steps,t:Date.now()};st.posts.push(p);save();return clone(p)},
+    async updatePost(id,f){await wait();const p=st.posts.find(p=>p.id===id);Object.assign(p,{title:f.title,dish:f.dish,photo:f.photo||null,pixel:f.pixel||null,cover:f.cover||'photo',ing:f.ing,steps:f.steps});save();return clone(p)},
     async deletePost(id){await wait();st.posts=st.posts.filter(p=>p.id!==id);st.books=st.books.filter(b=>b.post_id!==id);save()},
     async addBook(uid,pid){await wait();if(!st.books.some(b=>b.user_id===uid&&b.post_id===pid))st.books.push({user_id:uid,post_id:pid});save()},
     async removeBook(uid,pid){await wait();st.books=st.books.filter(b=>!(b.user_id===uid&&b.post_id===pid));save()},
@@ -383,7 +398,7 @@ const HOUSE=['#e9c7a8','#cfdcea','#f2d79b','#e8b4a6','#d5e6c3'],ROOF=['#b9876a',
 function bubble(cx,top,p,uid){
   const by=Math.max(2,top-52),B='#2a2a2a';
   let s=`<g data-open="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.title)}"><rect x="${cx-30}" y="${by}" width="60" height="44" fill="${B}"/><rect x="${cx-26}" y="${by+4}" width="52" height="36" fill="#fff"/><rect x="${cx-4}" y="${by+40}" width="8" height="4" fill="#fff"/><rect x="${cx-8}" y="${by+44}" width="4" height="4" fill="${B}"/><rect x="${cx+4}" y="${by+44}" width="4" height="4" fill="${B}"/><rect x="${cx-4}" y="${by+44}" width="8" height="4" fill="#fff"/><rect x="${cx-4}" y="${by+48}" width="8" height="4" fill="${B}"/>`;
-  s+=p.photo?`<image href="${esc(p.photo)}" x="${cx-26}" y="${by+4}" width="52" height="36" preserveAspectRatio="xMidYMid slice"/>`:rr((DISH[p.dish]||DISH.meyve).g,4,cx-24,by+6);
+  s+=p.photo?`<image href="${esc(p.pixel||p.photo)}" x="${cx-26}" y="${by+4}" width="52" height="36" preserveAspectRatio="xMidYMid slice" style="image-rendering:pixelated"/>`:rr((DISH[p.dish]||DISH.meyve).g,4,cx-24,by+6);
   return s+'</g>';
 }
 function addBubble(cx,top){const by=Math.max(2,top-52);return `<g data-act="share" role="button" tabindex="0" aria-label="Yemeğini paylaş"><rect x="${cx-28}" y="${by}" width="56" height="42" fill="#fff" opacity=".9" stroke="#2a2a2a" stroke-width="2" stroke-dasharray="4 4"/><rect x="${cx-2}" y="${by+10}" width="4" height="22" fill="#9d28c9"/><rect x="${cx-11}" y="${by+19}" width="22" height="4" fill="#9d28c9"/></g>`}
@@ -460,10 +475,10 @@ const bookBtn=(p,on)=>`<button class="bk${on?' on':''}" data-book="${esc(p.id)}"
 function card(p){
   const u=userById(p.uid),m=me(),own=m&&p.uid===m.id;
   return `<article class="card"><div class="ch"><button class="who" data-prof="${esc(u.id)}">${head(u,40)}<span><b>${esc(u.name)}</b><span class="sub">${ago(age(p))}</span></span></button></div>
-  <button class="cimg${p.photo?' pbox':''}" style="background:${p.photo?'#15151a':dishBg(p)}" data-open="${esc(p.id)}" aria-label="${esc(p.title)} tarifini aç">${p.photo?photoImgs(p):dishImg(p,11)}</button>
+  <button class="cimg${p.photo?' pbox':''}" style="background:${p.photo?'#15151a':dishBg(p)}" data-open="${esc(p.id)}" aria-label="${esc(p.title)} tarifini aç">${p.photo?photoImgs(p,pixCover(p)):dishImg(p,11)}</button>
   <div class="cb"><div class="ct"><button class="tt" data-open="${esc(p.id)}">${esc(p.title)}</button><small>${meta(p)}</small></div>${own?'<span class="mine">Senin tarifin</span>':bookBtn(p,inBook(p.id))}</div></article>`;
 }
-const tile=(p,by)=>`<button class="rc" data-open="${esc(p.id)}"><span class="im" style="background:${dishBg(p)}">${dishImg(p,7)}</span><span class="tx"><b>${esc(p.title)}</b><small>${by}</small></span></button>`;
+const tile=(p,by)=>`<button class="rc" data-open="${esc(p.id)}"><span class="im" style="background:${dishBg(p)}">${pixCover(p)?`<img class="pix" src="${esc(p.pixel)}" alt="">`:dishImg(p,7)}</span><span class="tx"><b>${esc(p.title)}</b><small>${by}</small></span></button>`;
 const V={
   feed(){
     const ps=allPosts().sort((a,b)=>age(a)-age(b));
@@ -561,7 +576,8 @@ function closeModal(){modalPid=null;if(modal.hidden)return;modal.hidden=true;mc.
 function recipeHTML(id){
   const p=postById(id);if(!p)return '<p class="empty">Bu paylaşım artık yok.</p>';
   const u=userById(p.uid),m=me(),own=m&&p.uid===m.id;
-  return `<div class="hero${p.photo?' pbox':''}" style="background:${p.photo?'#15151a':dishBg(p)}">${p.photo?photoImgs(p):dishImg(p,15)}</div><h2>${esc(p.title)}</h2>
+  const fig=(pix)=>`<figure>${photoImgs(p,pix)}<figcaption>${pix?'Piksel':'Fotoğraf'}</figcaption></figure>`;
+  return `${p.photo&&p.pixel?`<div class="duo">${pixCover(p)?fig(true)+fig(false):fig(false)+fig(true)}</div>`:`<div class="hero${p.photo?' pbox':''}" style="background:${p.photo?'#15151a':dishBg(p)}">${p.photo?photoImgs(p):dishImg(p,15)}</div>`}<h2>${esc(p.title)}</h2>
   <button class="who" data-prof="${esc(u.id)}">${head(u,40)}<span><b>${esc(u.name)}</b><span class="sub">${ago(age(p))}</span></span></button>
   <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px">${own?'<span class="mine">Senin tarifin, kitabında</span>':bookBtn(p,inBook(p.id))}<span class="sub" style="font-size:14px">${bookCount(p)} kişinin kitabında</span></div>
   ${p.ing.length?`<h3>Malzemeler</h3><ul class="ing">${p.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
@@ -570,14 +586,22 @@ function recipeHTML(id){
 }
 const openRecipe=id=>{openModal(recipeHTML(id));modalPid=id};
 function openShare(p){
-  const ed=!!p;editId=ed?p.id:null;keepPhoto=ed?p.photo:null;tmpPhoto=null;modalPid=null;
+  const ed=!!p;editId=ed?p.id:null;keepPhoto=ed?p.photo:null;keepPixel=ed?p.pixel:null;tmpPhoto=null;tmpPixel=null;modalPid=null;
   openModal(`<h2 style="margin-top:0">${ed?'Tarifi düzenle':'Ne pişirdin?'}</h2><form id="sf" novalidate>
   <label class="f" for="f-title">Yemeğin adı</label><input id="f-title" class="t" type="text" maxlength="60" autocomplete="off" value="${ed?esc(p.title):''}">
   <fieldset style="border:0;margin:0;padding:0"><legend class="f" style="padding:0">Görsel</legend><div class="dishes">${Object.entries(DISH).map(([k,d])=>`<label class="dp"><input class="vh" type="radio" name="dish" value="${k}" ${ed&&!p.photo&&p.dish===k?'checked':''}>${pxsvg(d.g,5)}${d.n}</label>`).join('')}</div>
-  <label class="upload"><input id="f-photo" class="vh" type="file" accept="image/*">${ed&&p.photo?'Fotoğrafı değiştir':'Ya da fotoğraf yükle'}</label><img id="f-prev" alt="Seçili fotoğraf" ${ed&&p.photo?`src="${esc(p.photo)}"`:'hidden'}></fieldset>
+  <label class="upload"><input id="f-photo" class="vh" type="file" accept="image/*">${ed&&p.photo?'Fotoğrafı değiştir':'Ya da fotoğraf yükle'}</label><div id="f-covers"></div></fieldset>
   <label class="f" for="f-ing">Malzemeler <small>her satıra bir tane, madde işareti koysan da olur</small></label><textarea id="f-ing" class="t" rows="${ed?Math.min(12,Math.max(4,p.ing.length+1)):4}">${ed?esc(p.ing.join('\n')):''}</textarea>
   <label class="f" for="f-steps">Yapılışı <small>her satıra bir adım, numara koysan da olur</small></label><textarea id="f-steps" class="t" rows="${ed?Math.min(12,Math.max(4,p.steps.length+1)):4}">${ed?esc(p.steps.join('\n')):''}</textarea>
   <p id="f-err" class="err" hidden></p><button class="btn pri wide" type="submit" style="margin-top:18px">${ed?'Kaydet':'Paylaş'}</button></form>`);
+  if(ed&&p.photo){drawCovers(p.cover);if(!p.pixel)pixelate(p.photo).then(x=>{if(editId===p.id&&!tmpPhoto&&keepPhoto){tmpPixel=x;drawCovers(curCover())}}).catch(()=>{})}
+}
+const curCover=()=>document.querySelector('input[name=cover]:checked')?.value||'photo';
+function drawCovers(sel){
+  const box=$('#f-covers');if(!box)return;const ph=tmpPhoto||keepPhoto,px=tmpPixel||(tmpPhoto?null:keepPixel);
+  if(!ph){box.innerHTML='';return}
+  const opt=(v,src,t,pix)=>`<label class="cov"><input class="vh" type="radio" name="cover" value="${v}" ${sel===v?'checked':''}>${src?`<img ${pix?'class="pix" ':''}src="${esc(src)}" alt="">`:'<img alt="">'}${t}</label>`;
+  box.innerHTML=`<p class="f" style="margin:14px 0 0">Akışta hangisi görünsün? <small>diğeri tarifin içinde görünür</small></p><div class="covers">${opt('photo',ph,'Fotoğraf',false)}${opt('pixel',px,px?'Piksel':'Piksel hazırlanıyor…',true)}</div>`;
 }
 
 /* ---------- toast */
@@ -614,11 +638,14 @@ async function submitShare(f){
   const btn=f.querySelector('button[type=submit]'),label=btn.textContent;busy=true;btn.disabled=true;btn.textContent=ed?'Kaydediliyor…':'Paylaşılıyor…';
   try{
     const photo=tmpPhoto?await withTimeout(api.uploadPhoto(S.session,tmpPhoto),60000):(dish?null:keepPhoto);
-    const fields={title,dish:dish||postById(ed)?.dish||'meyve',photo,ing:lines($('#f-ing').value),steps:lines($('#f-steps').value)};
+    const pixSrc=photo?(tmpPixel||(tmpPhoto?null:keepPixel)):null;
+    const pixel=pixSrc&&pixSrc.startsWith('data:')?await withTimeout(api.uploadPhoto(S.session,pixSrc),60000).catch(()=>null):pixSrc;
+    const cover=photo&&pixel?curCover():'photo';
+    const fields={title,dish:dish||postById(ed)?.dish||'meyve',photo,pixel,cover,ing:lines($('#f-ing').value),steps:lines($('#f-steps').value)};
     if(ed){
       const p=await withTimeout(api.updatePost(ed,fields));
       const i=DB.posts.findIndex(x=>x.id===ed);if(i>=0)DB.posts[i]=p;
-      tmpPhoto=null;keepPhoto=null;editId=null;closeModal();render(true);openRecipe(ed);toast('Değişiklikler kaydedildi');
+      tmpPhoto=null;tmpPixel=null;keepPhoto=null;keepPixel=null;editId=null;closeModal();render(true);openRecipe(ed);toast('Değişiklikler kaydedildi');
     }else{
       const p=await withTimeout(api.addPost(S.session,fields));
       DB.posts.unshift(p);tmpPhoto=null;closeModal();
@@ -669,10 +696,10 @@ document.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='f-photo'&&t.files[0]){
     const r=new FileReader();
-    r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,(REAL?1400:640)/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);tmpPhoto=c.toDataURL('image/jpeg',.85);const pv=$('#f-prev');pv.src=tmpPhoto;pv.hidden=false;document.querySelectorAll('input[name=dish]').forEach(i=>i.checked=false);$('#f-err').hidden=true};img.onerror=()=>formErr('Bu dosya açılamadı. Başka bir fotoğraf dene.');img.src=r.result};
+    r.onload=()=>{const img=new Image();img.onload=()=>{const k=Math.min(1,(REAL?1400:640)/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);tmpPhoto=c.toDataURL('image/jpeg',.85);tmpPixel=null;document.querySelectorAll('input[name=dish]').forEach(i=>i.checked=false);$('#f-err').hidden=true;const sel=curCover();drawCovers(sel);const mine=tmpPhoto;pixelate(tmpPhoto).then(x=>{if(tmpPhoto===mine){tmpPixel=x;drawCovers(curCover())}}).catch(()=>{})};img.onerror=()=>formErr('Bu dosya açılamadı. Başka bir fotoğraf dene.');img.src=r.result};
     r.readAsDataURL(t.files[0]);
   }
-  if(t.name==='dish'){tmpPhoto=null;keepPhoto=null;const pv=$('#f-prev');if(pv)pv.hidden=true}
+  if(t.name==='dish'){tmpPhoto=null;tmpPixel=null;keepPhoto=null;keepPixel=null;drawCovers()}
 });
 const formErr=m=>{const e=$('#f-err');e.textContent=m;e.hidden=false};
 const lines=s=>tidy(s.split('\n'));
