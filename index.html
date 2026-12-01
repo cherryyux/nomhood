@@ -76,6 +76,17 @@ svg.px{display:block;shape-rendering:crispEdges}
 .bk.on{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
 .bk svg{width:18px;height:18px}
 .acts{display:flex;align-items:center;gap:8px}
+.bell{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--ink)}
+.bell svg,.nav svg{flex:none}
+.bell svg{width:24px;height:24px}
+.bell[aria-current=page]{color:var(--pri-ink)}
+.ndot{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--pri);color:var(--on-pri);font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.nav .ndot{position:static;margin-left:auto}
+.nt{display:flex;align-items:center;gap:12px;width:100%;padding:10px 8px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:inherit}
+.nt.new{background:var(--pri-soft);border-radius:12px;border-bottom-color:transparent;margin-bottom:2px}
+.ntx{flex:1;min-width:0;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.nk{flex:none;width:28px;text-align:center;font:700 18px/1 'Pixelify Sans',monospace;color:var(--pri-ink)}
+.pushbox{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:14px}
 .card .ct{flex-basis:100%}
 .card .acts{width:100%;justify-content:space-between;margin:-4px 0 -6px -10px}
 .lk{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 10px;border:0;border-radius:12px;background:none;color:var(--soft);font-weight:700;font-size:14px}
@@ -440,6 +451,20 @@ const bookCount=p=>DB.books.filter(b=>b.post_id===p.id).length;
 function gen(n){const l=n.toLocaleLowerCase('tr'),yi=/[^aeıioöuü]y$/.test(l),v=yi?'i':[...l].reverse().find(c=>'aeıioöuü'.includes(c))||'e',end=yi||'aeıioöuü'.includes(l.slice(-1));return n+'’'+(end?'n':'')+({a:'ın',ı:'ın',e:'in',i:'in',o:'un',u:'un',ö:'ün',ü:'ün'}[v])}
 const likeCount=pid=>DB.likes.filter(l=>l.post_id===pid).length;
 const liked=pid=>{const m=me();return !!m&&DB.likes.some(l=>l.post_id===pid&&l.user_id===m.id)};
+/* ---------- notifications: others' likes, comments and book adds on my recipes */
+function notifs(){
+  const m=me();if(!m)return [];const mine=new Map(DB.posts.filter(p=>p.uid===m.id).map(p=>[p.id,p]));
+  const out=[...DB.likes.filter(l=>mine.has(l.post_id)&&l.user_id!==m.id).map(l=>({k:'like',uid:l.user_id,pid:l.post_id,t:l.t||0})),
+    ...DB.comments.filter(c=>mine.has(c.pid)&&c.uid!==m.id&&!String(c.id).startsWith('tmp')).map(c=>({k:'com',uid:c.uid,pid:c.pid,t:c.t||0,body:c.body,id:c.id})),
+    ...DB.books.filter(b=>mine.has(b.post_id)&&b.user_id!==m.id).map(b=>({k:'book',uid:b.user_id,pid:b.post_id,t:b.t||0}))];
+  return out.sort((a,b)=>b.t-a.t).slice(0,60);
+}
+const seenKey=()=>'nh-seen-'+S.session;
+const getSeen=()=>{try{return +localStorage.getItem(seenKey())||0}catch(e){return 0}};
+const setSeen=t=>{try{localStorage.setItem(seenKey(),String(t))}catch(e){}};
+const unread=()=>{const s0=getSeen();return notifs().filter(n=>n.t>s0).length};
+const notifText=n=>{const u=esc(userById(n.uid).name),t=esc(postById(n.pid)?.title||'tarif');return n.k==='like'?`<b>${u}</b> ${t} tarifini beğendi`:n.k==='book'?`<b>${u}</b> ${t} tarifini kitabına ekledi`:`<b>${u}</b> ${t} tarifine yorum yaptı: “${esc(n.body.length>80?n.body.slice(0,80)+'…':n.body)}”`};
+const notifPlain=n=>notifText(n).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
 const commentsOf=pid=>DB.comments.filter(c=>c.pid===pid).sort((a,b)=>a.t-b.t);
 const meta=p=>{const n=commentsOf(p.id).length;return [p.ing.length?`${p.ing.length} malzeme`:'',p.steps.length?`${p.steps.length} adım`:'',`${bookCount(p)} kişinin kitabında`,n?`${n} yorum`:''].filter(Boolean).join(', ')};
 
@@ -520,8 +545,8 @@ function supaApi(){
     async signIn(email,password){const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error},
     async signOut(){await sb.auth.signOut()},
     async loadAll(){
-      const [p,q,b,c,l]=await Promise.all([sb.from('profiles').select('*'),sb.from('posts').select('*').order('created_at',{ascending:false}).limit(500),sb.from('book_entries').select('user_id,post_id'),sb.from('comments').select('id,post_id,user_id,body,created_at').order('created_at',{ascending:true}).limit(5000),sb.from('likes').select('user_id,post_id')]);
-      return {profiles:ok(p).map(fromProfile),posts:ok(q).map(fromPost),books:ok(b),comments:c.error?[]:c.data.map(fromComment),noCom:!!c.error,likes:l.error?[]:l.data,noLike:!!l.error};
+      const [p,q,b,c,l]=await Promise.all([sb.from('profiles').select('*'),sb.from('posts').select('*').order('created_at',{ascending:false}).limit(500),sb.from('book_entries').select('user_id,post_id,created_at'),sb.from('comments').select('id,post_id,user_id,body,created_at').order('created_at',{ascending:true}).limit(5000),sb.from('likes').select('user_id,post_id,created_at')]);
+      return {profiles:ok(p).map(fromProfile),posts:ok(q).map(fromPost),books:ok(b).map(x=>({...x,t:Date.parse(x.created_at)})),comments:c.error?[]:c.data.map(fromComment),noCom:!!c.error,likes:l.error?[]:l.data.map(x=>({...x,t:Date.parse(x.created_at)})),noLike:!!l.error};
     },
     async createProfile(id,f){return fromProfile(ok(await sb.from('profiles').upsert({id,name:f.name,bio:f.bio,av:f.av}).select().single()))},
     async updateProfile(id,f){return fromProfile(ok(await sb.from('profiles').update({name:f.name,bio:f.bio,av:f.av}).eq('id',id).select().single()))},
@@ -562,19 +587,19 @@ function localApi(){
     async addPost(uid,f){await wait();const p={id:'m'+newId(),uid,title:f.title,dish:f.dish,photo:f.photo||null,pixel:f.pixel||null,cover:f.cover||'photo',ing:f.ing,steps:f.steps,t:Date.now()};st.posts.push(p);save();return clone(p)},
     async updatePost(id,f){await wait();const p=st.posts.find(p=>p.id===id);Object.assign(p,{title:f.title,dish:f.dish,photo:f.photo||null,pixel:f.pixel||null,cover:f.cover||'photo',ing:f.ing,steps:f.steps});save();return clone(p)},
     async deletePost(id){await wait();st.posts=st.posts.filter(p=>p.id!==id);st.books=st.books.filter(b=>b.post_id!==id);st.comments=st.comments.filter(c=>c.pid!==id);st.likes=st.likes.filter(l=>l.post_id!==id);save()},
-    async addBook(uid,pid){await wait();if(!st.books.some(b=>b.user_id===uid&&b.post_id===pid))st.books.push({user_id:uid,post_id:pid});save()},
+    async addBook(uid,pid){await wait();if(!st.books.some(b=>b.user_id===uid&&b.post_id===pid))st.books.push({user_id:uid,post_id:pid,t:Date.now()});save()},
     async removeBook(uid,pid){await wait();st.books=st.books.filter(b=>!(b.user_id===uid&&b.post_id===pid));save()},
     async uploadPhoto(uid,dataUrl){return dataUrl},
     async addComment(uid,pid,body){await wait();const c={id:'c'+newId(),pid,uid,body,t:Date.now()};st.comments.push(c);save();return clone(c)},
     async deleteComment(id){await wait();st.comments=st.comments.filter(c=>c.id!==id);save()},
-    async addLike(uid,pid){await wait();if(!st.likes.some(l=>l.user_id===uid&&l.post_id===pid))st.likes.push({user_id:uid,post_id:pid});save()},
+    async addLike(uid,pid){await wait();if(!st.likes.some(l=>l.user_id===uid&&l.post_id===pid))st.likes.push({user_id:uid,post_id:pid,t:Date.now()});save()},
     async removeLike(uid,pid){await wait();st.likes=st.likes.filter(l=>!(l.user_id===uid&&l.post_id===pid));save()}
   };
 }
 const api=REAL?supaApi():localApi();
 
 /* ---------- icons */
-const I={feed:'<path d="M4 6h16M4 12h16M4 18h10"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5V4.5"/>',rank:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
+const I={feed:'<path d="M4 6h16M4 12h16M4 18h10"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5V4.5"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',rank:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const BM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
 const LOCKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -642,9 +667,9 @@ const curNav=()=>S.view==='profile'&&S.arg===S.session?'me':S.view==='avatar'?'m
 function renderShell(){
   const m=me(),c=curNav();
   const nav=(short)=>NAV.map(([k,t,i])=>`<button class="nav" data-go="${k}" ${c===k?'aria-current="page"':''}>${ic(i)}${short&&k==='book'?'Kitabım':t}</button>`).join('');
-  $('#side').innerHTML=`<button class="logo" data-go="feed" aria-label="nomhood, akışa dön">${LOGO()}</button>${nav(false)}<div class="grow"></div><button class="btn pri wide" data-act="share">Paylaş</button>${m?`<button class="meRow" data-go="me">${head(m,38)}<span><b>${esc(m.name)}</b><span class="sub">Profilini gör</span></span></button>`:''}`;
+  $('#side').innerHTML=`<button class="logo" data-go="feed" aria-label="nomhood, akışa dön">${LOGO()}</button>${nav(false)}${m?(()=>{const n=unread();return `<button class="nav" data-go="notif" ${S.view==='notif'?'aria-current="page"':''}>${ic('bell')}Bildirimler${n?`<span class="ndot">${n>9?'9+':n}</span>`:''}</button>`})():''}<div class="grow"></div><button class="btn pri wide" data-act="share">Paylaş</button>${m?`<button class="meRow" data-go="me">${head(m,38)}<span><b>${esc(m.name)}</b><span class="sub">Profilini gör</span></span></button>`:''}`;
   $('#tabs').innerHTML=nav(true);
-  $('#top').innerHTML=`<button class="logo" data-go="feed" aria-label="nomhood, akışa dön">${LOGO()}</button><span class="grow"></span><button class="btn pri" data-act="share">Paylaş</button>${m?`<button class="meRow" style="padding:0" data-go="me" aria-label="Profilim">${head(m,40)}</button>`:''}`;
+  $('#top').innerHTML=`<button class="logo" data-go="feed" aria-label="nomhood, akışa dön">${LOGO()}</button><span class="grow"></span>${m?(()=>{const n=unread();return `<button class="bell" data-go="notif" aria-label="Bildirimler${n?`, ${n} yeni`:''}" ${S.view==='notif'?'aria-current="page"':''}>${ic('bell')}${n?`<span class="ndot">${n>9?'9+':n}</span>`:''}</button>`})():''}<button class="btn pri" data-act="share">Paylaş</button>${m?`<button class="meRow" style="padding:0" data-go="me" aria-label="Profilim">${head(m,40)}</button>`:''}`;
   renderRight();
 }
 function bookList(limit){
@@ -694,6 +719,13 @@ const V={
     ${mine?`<div class="badges">${BADGES.map(b=>{const [a,g]=b.v(st),on=a>=g;return `<div class="bdg${on?'':' off'}">${badgeSVG(b,on)}<b>${b.n}</b><small>${on?b.d:g>1?`${b.d} (${Math.min(a,g)}/${g})`:b.d}</small></div>`}).join('')}</div>`:got.length?`<div class="badges">${got.map(b=>`<div class="bdg">${badgeSVG(b,true)}<b>${b.n}</b><small>${b.d}</small></div>`).join('')}</div>`:'<p class="note">Henüz rozet yok.</p>'}
     <div class="seg" role="group" aria-label="Profil sekmeleri" style="margin-top:26px;max-width:360px">${[['posts','Paylaşımlar'],['book','Tarif kitabı']].map(([k,t])=>`<button data-pt2="${k}" aria-pressed="${S.profTab===k}">${t}</button>`).join('')}</div>
     ${list.length?`<div class="grid">${list.join('')}</div>`:`<p class="empty">${S.profTab==='posts'?(mine?'Henüz bir şey paylaşmadın. Bugün ne pişirdin?':'Henüz paylaşım yok.'):'Kitap henüz boş.'}</p>`}</div>`;
+  },
+  notif(){
+    const list=notifs(),s0=S.notifSeen??0,ico={like:'♥',com:'”',book:'+'};
+    return `<div class="col"><h1 class="vt">Bildirimler</h1>
+    <p class="note" style="margin-top:6px">Tariflerini beğenen, yorum yapan ve kitabına ekleyen komşular.</p>
+    ${pushBox()}
+    <div style="margin-top:12px">${list.length?list.map(n=>`<button class="nt${n.t>s0?' new':''}" data-open="${esc(n.pid)}">${head(userById(n.uid),40)}<span class="ntx">${notifText(n)}<span class="sub">${ago(Math.max(0,(Date.now()-n.t)/60000))}</span></span><span class="nk nk-${n.k}" aria-hidden="true">${ico[n.k]}</span></button>`).join(''):'<p class="empty">Henüz bildirim yok. Bir tarif paylaş, komşular beğenince burada görürsün.</p>'}</div></div>`;
   },
   rank(){
     const list=users().map(u=>({u,s:statsOf(u.id)})).sort((a,b)=>b.s.nom-a.s.nom||a.u.name.localeCompare(b.u.name,'tr'));
@@ -747,6 +779,7 @@ function render(keepScroll){
 function go(view,arg){
   if(view==='me'){view='profile';arg=S.session}
   if(view==='avatar'){draft={...me().av,name:me().name,bio:me().bio||''}}
+  if(view==='notif'){S.notifSeen=getSeen();setSeen(Date.now())}
   S.view=view;S.arg=arg??null;closeModal();render();$('#main').scrollTop=0;
 }
 
@@ -854,7 +887,7 @@ function refreshUI(pid){render(true);if(!modal.hidden&&modalPid&&modalPid===pid)
 async function toggleLike(pid,btn){
   const m=me();if(!m||postById(pid)?.uid===m.id)return;
   const has=liked(pid);
-  const set=on=>{DB.likes=DB.likes.filter(l=>!(l.user_id===m.id&&l.post_id===pid));if(on)DB.likes.push({user_id:m.id,post_id:pid});refreshUI(pid)};
+  const set=on=>{DB.likes=DB.likes.filter(l=>!(l.user_id===m.id&&l.post_id===pid));if(on)DB.likes.push({user_id:m.id,post_id:pid,t:Date.now()});refreshUI(pid)};
   set(!has);if(!has)document.querySelectorAll(`[data-like="${CSS.escape(pid)}"]`).forEach(b=>b.classList.add('pop'));
   try{if(has)await withTimeout(api.removeLike(m.id,pid));else await withTimeout(api.addLike(m.id,pid))}
   catch(e){set(has);toast(trErr(e))}
@@ -862,7 +895,7 @@ async function toggleLike(pid,btn){
 async function toggleBook(pid){
   const m=me();if(!m)return;
   const has=DB.books.some(b=>b.user_id===m.id&&b.post_id===pid);
-  const set=on=>{DB.books=DB.books.filter(b=>!(b.user_id===m.id&&b.post_id===pid));if(on)DB.books.push({user_id:m.id,post_id:pid});refreshUI(pid)};
+  const set=on=>{DB.books=DB.books.filter(b=>!(b.user_id===m.id&&b.post_id===pid));if(on)DB.books.push({user_id:m.id,post_id:pid,t:Date.now()});refreshUI(pid)};
   set(!has);
   try{if(has)await withTimeout(api.removeBook(m.id,pid));else await withTimeout(api.addBook(m.id,pid));toast(has?'Kitabından çıkarıldı':'Tarif kitabına eklendi')}
   catch(e){set(has);toast(trErr(e))}
@@ -941,6 +974,7 @@ document.addEventListener('click',e=>{
   else if(d.act==='share')openShare(null);
   else if(d.act==='edit')go('avatar');
   else if(d.act==='logout')logout();
+  else if(d.act==='askpush')askPush();
   else if(d.act==='random'){draft={...draft,...randomAv()};render(true)}
   else if(d.act==='saveav')saveAv();
 });
@@ -1011,7 +1045,7 @@ async function authSubmit(){
 }
 async function afterLogin(){
   const s=await api.session();if(!s){showAuth();return}
-  S.session=s.id;await withTimeout(reload());$('#auth').hidden=true;
+  S.session=s.id;await withTimeout(reload());lastNotifT=null;phoneNotify();$('#auth').hidden=true;
   if(!me()){onboard=true;draft={...randomAv(),name:s.name||'',bio:''};S.view='avatar';S.arg=null;render();$('#main').scrollTop=0}
   else{if(S.view==='avatar')S.view='feed';render()}
 }
@@ -1027,10 +1061,28 @@ async function afterLogin(){
     try{await Promise.all([withTimeout(reload()),new Promise(r=>setTimeout(r,600))]);render(true)}catch(e){toast(trErr(e))}
     ptr.classList.remove('spin');show(0,true);going=false;dy=0});
 })();
+function pushBox(){
+  if(!('Notification' in window))return '';
+  const st=Notification.permission;
+  if(st==='granted')return '<div class="pushbox"><span>Telefon bildirimleri açık. Uygulama açıkken ya da arkada çalışırken yeni bildirimler telefonuna da gelir.</span></div>';
+  if(st==='denied')return '<div class="pushbox"><span>Telefon bildirimleri kapalı. Açmak için telefonun ayarlarından bu uygulamaya bildirim izni ver.</span></div>';
+  return '<div class="pushbox"><span>Yeni bildirimler telefonuna da gelsin mi?</span><button class="btn pri" data-act="askpush">Bildirimleri aç</button></div>';
+}
+async function askPush(){try{await Notification.requestPermission()}catch(e){}render(true)}
+let lastNotifT=null;
+async function phoneNotify(){
+  const list=notifs(),top=list[0]?.t||0;
+  if(lastNotifT===null){lastNotifT=top;return}
+  const fresh=list.filter(n=>n.t>lastNotifT);lastNotifT=Math.max(lastNotifT,top);
+  if(!fresh.length)return;
+  if(!document.hidden){toast(fresh.length>1?`${fresh.length} yeni bildirim`:notifPlain(fresh[0]));return}
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  try{const reg=await navigator.serviceWorker?.ready;for(const n of fresh.slice(0,3)){const o={body:notifPlain(n),icon:'icon-192.png',badge:'icon-192.png',tag:'nh-'+n.k+'-'+n.pid+'-'+n.uid,data:{pid:n.pid}};reg?reg.showNotification('nomhood',o):new Notification('nomhood',o)}}catch(e){}
+}
 async function quietRefresh(){
   if(!S.session||busy||!me()||S.view==='avatar')return;
   const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;
-  try{await reload();render(true);if(!modal.hidden&&modalPid){const dr=$('#c-body')?.value||'',sc=modal.querySelector('.sheet').scrollTop;mc.innerHTML=recipeHTML(modalPid);const t2=$('#c-body');if(t2)t2.value=dr;modal.querySelector('.sheet').scrollTop=sc}}catch(e){}
+  try{await reload();phoneNotify();render(true);if(!modal.hidden&&modalPid){const dr=$('#c-body')?.value||'',sc=modal.querySelector('.sheet').scrollTop;mc.innerHTML=recipeHTML(modalPid);const t2=$('#c-body');if(t2)t2.value=dr;modal.querySelector('.sheet').scrollTop=sc}}catch(e){}
 }
 
 /* ---------- boot */
@@ -1047,7 +1099,7 @@ async function start(d){
     }
     if(s)await afterLogin();else showAuth();
   }catch(e){showAuth(trErr(e))}
-  setInterval(()=>{if(document.visibilityState==='visible')quietRefresh()},45000);
+  setInterval(()=>{quietRefresh()},45000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')quietRefresh()});
   api.onSignedOut?.(()=>{if(S.session){S.session=null;S.view='feed';S.arg=null;DB.profiles=[];DB.posts=[];DB.books=[];render();showAuth()}});
 }
