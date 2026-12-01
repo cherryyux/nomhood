@@ -23,7 +23,7 @@ create table if not exists public.posts (
   dish text not null default 'meyve',
   photo_url text,
   pixel_url text,
-  cover text not null default 'photo' check (cover in ('photo', 'pixel')),
+  cover text not null default 'photo' check (cover in ('photo', 'pixel', 'art')),
   ingredients text[] not null default '{}',
   steps text[] not null default '{}',
   created_at timestamptz not null default now()
@@ -175,4 +175,9 @@ insert into public.comments (id, post_id, user_id, body, created_at) values
   ('00000000-0000-4000-b000-000000000007', '00000000-0000-4000-9000-000000000001', '00000000-0000-4000-8000-000000000008', 'Mango yerine çilek de oluyor.', now() - interval '9 minutes')
 on conflict (id) do nothing;
 
+notify pgrst, 'reload schema';
+
+-- çizim seçeneği (eski kurulumlar için)
+alter table public.posts drop constraint if exists posts_cover_check;
+alter table public.posts add constraint posts_cover_check check (cover in ('photo', 'pixel', 'art'));
 notify pgrst, 'reload schema';
