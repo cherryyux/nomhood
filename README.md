@@ -14,6 +14,7 @@ Komşuların ne pişirdiğini gördüğün, piksel avatarlı bir tarif paylaşı
 | `config.js` | Supabase adresi ve anahtarı. Boşken uygulama test modunda çalışır, veriler sadece o tarayıcıda durur |
 | `supabase.js` | Supabase istemcisi (@supabase/supabase-js 2.119.2) |
 | `schema.sql` | Veritabanı tabloları, güvenlik kuralları ve örnek komşular |
+| `yorumlar.sql` | Yorumlar tablosu. Eski kurulumlarda bir kez çalıştır (schema.sql zaten içeriyor) |
 
 ## Kurulum
 

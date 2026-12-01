@@ -35,7 +35,7 @@ svg.px{display:block;shape-rendering:crispEdges}
 .logo{font:700 36px/1 'Pixelify Sans',monospace;color:var(--pri-ink);margin:0;padding:0 12px 16px;border:0;background:none;text-align:left}
 .nav{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:none;font-weight:500;text-align:left}
 .nav svg{width:20px;height:20px;flex:none}
-@media(hover:hover){.nav:hover{background:var(--chip)}}
+@media(hover:hover){.rk:hover{background:var(--chip)}.rk.you:hover{background:var(--pri-soft)}.nav:hover{background:var(--chip)}}
 .nav[aria-current=page]{background:var(--pri-soft);color:var(--pri-ink);font-weight:700}
 .grow{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;white-space:nowrap}
@@ -148,6 +148,39 @@ img.pix{image-rendering:crisp-edges;image-rendering:pixelated}
 .duo figcaption{position:absolute;left:8px;bottom:8px;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700}
 @media(max-width:600px){.duo img.fg{height:240px}}
 .err{color:#b3261e;font-weight:700;margin:10px 0 0}
+.lvl{margin:2px 0 12px;max-width:360px}
+.lvl .lt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lvl .lt b{font:700 18px/1.2 'Pixelify Sans',monospace;color:var(--pri-ink)}
+.bar{height:10px;background:var(--chip);margin:6px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri)}
+.lvl small{display:block;font-size:13px;color:var(--soft)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:12px 6px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.bdg b{font-size:13px;line-height:1.2}
+.bdg small{color:var(--soft);font-size:12px;line-height:1.25}
+.bdg.off{background:none}
+.bdg.off b{color:var(--soft)}
+.cms{margin-top:4px}
+.cm{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.cm>div{flex:1;min-width:0}
+.cm .cmh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.cm .cmh button{border:0;background:none;padding:0;font-weight:700;color:var(--ink)}
+.cm .cmh .sub{display:inline}
+.cm p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm .x{border:0;background:none;color:var(--soft);font-size:13px;font-weight:600;padding:4px 6px;min-height:32px}
+#cf{display:flex;gap:8px;align-items:flex-end;margin-top:12px}
+#cf textarea{flex:1;min-height:46px}
+#cf .btn{flex:none}
+.rk{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 10px;border:0;border-radius:12px;background:none;text-align:left;color:inherit}
+.rk .n{width:26px;flex:none;text-align:right;font:700 18px/1 'Pixelify Sans',monospace;color:var(--soft)}
+.rk .pts{margin-left:auto;font-weight:800;white-space:nowrap}
+.rk.you{background:var(--pri-soft)}
+.lvls{margin:8px 0 0;padding:0;list-style:none}
+.lvls li{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-top:1px solid var(--line);font-size:15px}
+.lvls li span{color:var(--soft);text-align:right}
+.opt.lk{opacity:.55;cursor:not-allowed;display:inline-flex;align-items:center;gap:5px}
+.opt.lk svg{width:13px;height:13px}
+.opt small{font-weight:500;color:var(--soft)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:50;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:16px;background:#1f1f1f;color:#fff;font-weight:700;transition:.2s}
 .okmsg{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--pri-soft);color:var(--pri-ink);font-weight:600}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
@@ -218,7 +251,10 @@ const CRE=["..............","..............","......YY......","......gg......","
 const SHORT={3:"....HHHHHH....",4:"...HHHHHHHH...",5:"...HHHHHHHH...",6:"...H......H..."};
 const HAIR={kisa:SHORT,topuz:{1:"......HH......",2:".....HHHH.....",...SHORT},uzun:{...SHORT,6:"..HH......HH..",7:"..HH......HH..",8:"..HH......HH..",9:"..HH......HH..",10:"..HH......HH..",11:"..HH......HH..",12:"..HH......HH..",13:"..HH......HH.."},kivircik:{2:"....H.HH.H....",3:"...HHHHHHHH...",4:"..HHHHHHHHHH..",5:"..HHHHHHHHHH..",6:"..HH......HH..",7:"..H........H.."},kel:{}};
 const HATS={asci:{0:"....WWWWWW....",1:"...WWWWWWWW...",2:"...WWWWWWWW...",3:"....wwwwww...."},bere:{2:".....CCCC.....",3:"...CCCCCCCC...",4:"..cccccccccc.."},kulaklik:{3:"....KKKKKK....",4:"...K......K...",5:"..K........K..",6:"..K........K..",7:".kk........kk.",8:".kk........kk."}};
-const GLASS={yuvarlak:{8:"...KK.KK.KK..."},gunes:{7:"....DD..DD....",8:"...KKDKKDKK..."}};
+const GLASS={yuvarlak:{8:"...KK.KK.KK..."},gunes:{7:"....DD..DD....",8:"...KKDKKDKK..."},kalp:{7:"...P.P..P.P...",8:"...PPPKKPPP...",9:"....P....P...."}};
+HATS.bandana={2:"....RRRRRR....",3:"...RRRRRRRR...",4:"...rRRrRRRr...",5:"..........rr..",6:"...........r.."};
+HATS.tac={0:"...G..GG..G...",1:"...GG.GG.GG...",2:"...GGGGGGGG...",3:"...GGgGGgGG..."};
+const APRON={13:".....L..L.....",14:".....WWWW.....",15:"....WWWWWW....",16:"....WwwWWW....",17:"....WWWWWW...."};
 const px=(g,x,y,c)=>{if(y>=0&&y<20&&x>=0&&x<14)g[y][x]=c};
 const stampA=(g,rows,pal,oy=0)=>rows.forEach((r,i)=>[...r].forEach((c,x)=>{if(pal[c])px(g,x,i+oy,pal[c])}));
 const stampO=(g,obj,pal)=>Object.entries(obj).forEach(([y,r])=>[...r].forEach((c,x)=>{if(pal[c])px(g,x,+y,pal[c])}));
@@ -241,12 +277,13 @@ function compose(a){
     else{px(g,5,8,E);px(g,8,8,E)}
     if(!cat){px(g,4,9,'#f4a3a8');px(g,9,9,'#f4a3a8')}
   }
+  if(a.apron==='beyaz')stampO(g,APRON,{W:'#fff',w:'#d4d4d4',L:'#cfcfcf'});
   const M=a.sp==='yaratik'?'#3b1d2b':'#9b3a4a',dy=a.sp==='insan'?0:1;
   const mp=a.mouth==='duz'?[[6,10],[7,10]]:a.mouth==='saskin'?[[6,10],[7,10],[6,11],[7,11]]:[[5,10],[6,11],[7,11],[8,10]];
   mp.forEach(([x,y])=>px(g,x,y+dy,M));
   if(a.sp==='insan'&&HAIR[a.hair])stampO(g,HAIR[a.hair],{H:HAIRC[a.hc]||HAIRC[0]});
-  if(HATS[a.hat])stampO(g,HATS[a.hat],{W:'#fff',w:'#d6d6d6',C:'#f5b301',c:'#c98a00',K:'#2a2a2a',k:'#9d28c9'});
-  if(GLASS[a.gl])stampO(g,GLASS[a.gl],{K:'#2a2a2a',D:'#1b1b1b'});
+  if(HATS[a.hat])stampO(g,HATS[a.hat],{W:'#fff',w:'#d6d6d6',C:'#f5b301',c:'#c98a00',K:'#2a2a2a',k:'#9d28c9',R:'#e2482a',r:'#b8321c',G:'#f5c400',g:'#e2487a'});
+  if(GLASS[a.gl])stampO(g,GLASS[a.gl],{K:'#2a2a2a',D:'#1b1b1b',P:'#ff5c9a'});
   return g;
 }
 const headG=g=>g.slice(1,13).map(r=>r.slice(1,13));
@@ -281,7 +318,7 @@ const isHead=x=>{const a=x.replace(/[:.]$/,'').trim();return LIST_HEADS.has(a.to
 const tidy=arr=>(arr||[]).map(cleanLine).filter(x=>x&&!isHead(x));
 
 /* ---------- demo neighbourhood: only for local test mode; the real one is seeded in the database */
-const AV=(o)=>({sp:'insan',tone:1,body:'orta',hair:'kisa',hc:1,eyes:'nokta',mouth:'gulumseme',top:0,bottom:0,hat:'yok',gl:'yok',pat:'duz',...o});
+const AV=(o)=>({sp:'insan',tone:1,body:'orta',hair:'kisa',hc:1,eyes:'nokta',mouth:'gulumseme',top:0,bottom:0,hat:'yok',gl:'yok',pat:'duz',apron:'yok',...o});
 const DEMO_USERS=[
  {id:'deniz',name:'starbite',bio:'Kahvaltı olmadan güne başlamam.',spot:0,av:AV({tone:1,hc:1,top:5,hat:'asci'})},
  {id:'ayse',name:'upshot',bio:'Tek tencere yemeklerin hastasıyım.',spot:1,av:AV({tone:2,hair:'uzun',hc:0,top:2,bottom:2,eyes:'buyuk',gl:'yuvarlak'})},
@@ -294,12 +331,13 @@ const DEMO_USERS=[
  {id:'kerem',name:'frostfruit',bio:'Akşamları bir fincan altın süt.',spot:8,av:AV({sp:'yaratik',tone:1,eyes:'iki',top:1,hat:'bere',mouth:'saskin'})}
 ];
 const DEMO_POSTS=[{"id": "p1", "uid": "deniz", "title": "Kakaolu Chia Pudingi", "dish": "puding", "m": 14, "saves": 23, "ing": ["3 yk chia tohumu", "1 yk öğütülmüş keten tohumu", "1 yk kakao", "1 su bardağı badem sütü", "1–2 hurma, doğranmış (ya da 1 tk pekmez)", "1 avuç donmuş yaban mersini", "1 avuç donmuş mango", "Yanına: 1 avuç kabak çekirdeği"], "steps": ["Chia, keten tohumu, kakao ve hurmayı bir kavanozda karıştır.", "Badem sütünü ekle ve iyice karıştır.", "5 dakika bekle, sonra bir kez daha karıştır; böylece topaklanmaz.", "Donmuş yaban mersini ve mangoyu üstüne koy, kapağını kapatıp buzdolabına kaldır.", "Sabah meyveler çözülüp kendi sosunu yapmış olur. Yanında kabak çekirdeğiyle ye."]}, {"id": "p2", "uid": "selin", "title": "Sıcak Kakaolu Chia Lapası", "dish": "lapa", "m": 1440, "saves": 64, "ing": ["1 avuç donmuş yaban mersini", "1 avuç donmuş mango", "1 yk su (komposto için)", "1 su bardağı badem sütü", "1–2 hurma, doğranmış", "3 yk chia tohumu", "1 yk öğütülmüş keten tohumu", "1 yk kakao", "½ tk tarçın", "¼ tk toz zencefil", "1 tutam kakule", "Yanına: 1 avuç kabak çekirdeği"], "steps": ["Küçük bir tencerede yaban mersini, mango ve suyu orta ateşte 3–4 dakika ısıt; meyveler yumuşayıp sos bırakınca ocaktan al.", "Başka bir tencerede badem sütünü ve hurmayı ısıt, kaynatma.", "Chia, keten, kakao, tarçın, zencefil ve kakuleyi ekle. Kısık ateşte sürekli karıştırarak 5 dakika, koyulaşana kadar pişir.", "Ocaktan al, 2 dakika dinlendir. Çok koyulaşırsa birkaç kaşık süt ekle.", "Kaseye al, kompostoyu üstüne dök. Yanında kabak çekirdeğiyle ılıkken ye."]}, {"id": "p3", "uid": "mert", "title": "Meyve ve Kuruyemiş", "dish": "meyve", "m": 60, "saves": 8, "ing": ["1 mandalina ya da kivi", "1 avuç ceviz ya da badem"], "steps": ["Mandalinayı soy ya da kiviyi dilimle.", "Yanına bir avuç ceviz ya da badem koy."]}, {"id": "p4", "uid": "zeynep", "title": "Nohutlu Avokado Ezmesi", "dish": "ezme", "m": 200, "saves": 55, "ing": ["1 olgun avokado", "1 avuç konserve nohut, süzülmüş", "½ limonun suyu", "1 tutam tuz", "İsteğe göre kimyon ya da pul biber", "Yanına: 1–2 haşlanmış pancar (vakumlu)", "Yanına: bol havuç, salatalık ve biber çubukları"], "steps": ["Avokadoyu bir kasede çatalla ez.", "Limon suyu ve tuzu ekleyip karıştır; istersen kimyon ya da pul biber serp.", "Nohutu ekle; bütün bırakabilir ya da hafifçe ezebilirsin.", "Pancarı dilimle, sebzeleri çubuk şeklinde doğra ve ezmeye batırarak ye."]}, {"id": "p5", "uid": "ayse", "title": "Kitchari", "dish": "kitchari", "m": 38, "saves": 41, "ing": ["1 su bardağı (200 g) kırmızı mercimek", "½ su bardağı (100 g) pirinç (basmati ya da baldo)", "1–2 havuç, küp doğranmış", "5 su bardağı (1 L) su", "1 yk hindistan cevizi yağı", "1 tk kimyon tohumu", "1 tk rezene tohumu", "1 tk zerdeçal", "1 yk taze zencefil, rendelenmiş", "¼ tk karabiber", "1 tk tuz", "2 avuç ıspanak ya da doğranmış kabak", "1 limon"], "steps": ["Mercimek ve pirinci süzgeçte, su berraklaşana kadar yıka.", "Tencerede yağı ısıt; kimyon ve rezene tohumlarını kokusu çıkana kadar kavur.", "Zerdeçal, zencefil ve karabiberi ekleyip 30 saniye karıştır.", "Mercimek, pirinç, havuç, su ve tuzu ekle. Kaynayınca altını kıs, ara ara karıştırarak 20 dakika pişir.", "Ispanak ya da kabağı ekle, 5 dakika daha pişir. Çok koyulaşırsa biraz sıcak su ekle.", "Tabağa al, üstüne limon sık."]}, {"id": "p6", "uid": "can", "title": "Nohut-Kinoa Kase", "dish": "kase", "m": 130, "saves": 30, "ing": ["½ su bardağı (100 g) kinoa", "250 ml su", "1 kutu konserve nohut, süzülmüş", "1 yk zeytinyağı", "½ tk kimyon", "½ tk pul biber", "1 tutam tuz", "1 salatalık", "1 avuç çeri domates", "1 avuç roka ya da ıspanak", "1 havuç, rendelenmiş", "2 yk kabak çekirdeği", "Sos: 2 yk tahin", "Sos: 1 limonun suyu", "Sos: 3 yk su, 1 tutam tuz"], "steps": ["Kinoayı süzgeçte iyice yıka, acılığı gider. Suyla tencereye koy; kaynayınca altını kıs, kapağı kapalı 15 dakika pişir ve 5 dakika demlendir.", "Bu arada tavada zeytinyağını ısıt; nohutu kimyon, pul biber ve tuzla 5 dakika çıtırlaşana kadar çevir.", "Tahin, limon suyu, su ve tuzu çırp; koyu olursa biraz daha su ekle.", "Salatalık ve domatesi doğra, havucu rendele, yeşillikleri yıka.", "Kaseye kinoa, nohut ve sebzeleri yerleştir. Üstüne sosu gezdir, kabak çekirdeği serp."]}, {"id": "p7", "uid": "elif", "title": "Pancarlı Maş Salatası", "dish": "mas", "m": 95, "saves": 17, "ing": ["½ su bardağı (100 g) kuru maş fasulyesi", "3 su bardağı su", "2 haşlanmış pancar (vakumlu)", "½ demet dereotu", "Sos: 2 yk tahin", "Sos: 1 yk zeytinyağı", "Sos: ½ limonun suyu", "Sos: 2–3 yk su, 1 tutam tuz"], "steps": ["Maş fasulyesini ayıklayıp yıka. Bol suda kaynat, sonra altını kısıp yumuşayana ama dağılmayana kadar 25–30 dakika pişir. Süz ve soğut.", "Pancarı küp küp doğra, dereotunu ince kıy.", "Tahin, zeytinyağı, limon suyu, su ve tuzu çırp; krem kıvamında olsun.", "Maş fasulyesi, pancar ve dereotunu bir kasede karıştır, sosu ekleyip harmanla."]}, {"id": "p8", "uid": "burak", "title": "Kremalı Pancar Çorbası", "dish": "pancar", "m": 300, "saves": 12, "ing": ["1 yk hindistan cevizi yağı", "1’er tk kimyon ve kişniş tohumu", "½ tk rezene tohumu", "½ tk toz zencefil", "3 orta boy çiğ pancar, küp doğranmış (400 g)", "1 havuç, doğranmış", "1 su bardağı (200 g) kırmızı mercimek", "6 su bardağı su", "1 tk tuz", "1 tutam karabiber", "Servis için: tahin, kabak çekirdeği, dereotu"], "steps": ["Tencerede yağı ısıt; kimyon, kişniş ve rezene tohumlarını kokusu çıkana kadar kavur. Toz zencefili ekleyip birkaç saniye karıştır; toz baharat çabuk yanar.", "Hemen yıkanmış mercimeği, pancarı, havucu, suyu ve tuzu ekle. Kaynayınca altını kıs, kapağı aralık bırakıp pancar yumuşayana kadar yaklaşık 25 dakika pişir.", "Blenderdan geçirip pürüzsüz hale getir. Çok koyu olursa biraz sıcak su ekle, karabiber serp.", "Kaselere böl; üstüne birer kaşık tahin gezdir, kabak çekirdeği ve dereotu serp."]}, {"id": "p9", "uid": "kerem", "title": "Altın Süt", "dish": "altin", "m": 25, "saves": 6, "ing": ["1 su bardağı bitkisel süt (badem, yulaf ya da soya)", "½ tk zerdeçal", "Birkaç dilim taze zencefil (ya da ¼ tk toz)", "½ tk tarçın", "1 tutam karabiber", "İsteğe göre 1 tk pekmez"], "steps": ["Sütü küçük bir cezvede ısıt, kaynatma.", "Zerdeçal, zencefil, tarçın ve karabiberi ekle; çırparak 2–3 dakika ısıt.", "Fincana süz, istersen pekmezle tatlandır."]}];
+const DEMO_COMMENTS=[['p5','mert','Dün akşam yaptım, limonu bol sıktım. Çok iyi oldu.',30],['p5','elif','Rezene yoksa ne koyayım?',26],['p5','ayse','Rezenesiz de olur, kimyonu biraz arttır.',21],['p2','can','Kakuleyi ilk kez denedim, çok yakıştı.',300],['p4','burak','Pancarla birlikte çok iyi gidiyor.',110],['p8','zeynep','Kışın her hafta yapıyorum bunu.',150],['p1','selin','Mango yerine çilek de oluyor.',9]];
 const DEMO_BOOK={deniz:['p5','p9'],ayse:['p7','p8'],mert:['p1','p6'],elif:['p5'],can:['p1','p4','p2'],zeynep:['p7','p9'],burak:['p5'],selin:['p3'],kerem:['p1']};
 
 
 /* ---------- data: one in-memory cache filled from the backend */
 const S={session:null,view:'feed',arg:null,bookTab:'all',profTab:'posts',bq:''};
-const DB={profiles:[],posts:[],books:[]};
+const DB={profiles:[],posts:[],books:[],comments:[],noCom:false};
 let draft=null,onboard=false,tmpPhoto=null,tmpPixel=null,editId=null,keepPhoto=null,keepPixel=null,authMode='signup',busy=false,modalPid=null;
 const me=()=>DB.profiles.find(p=>p.id===S.session)||null;
 const users=()=>DB.profiles;
@@ -314,9 +352,49 @@ const bookOf=uid=>[...postsOf(uid).map(p=>({p,own:true})),...addedOf(uid).map(po
 const inBook=pid=>{const m=me();return !!m&&(addedOf(m.id).includes(pid)||postById(pid)?.uid===m.id)};
 const bookCount=p=>DB.books.filter(b=>b.post_id===p.id).length;
 function gen(n){const l=n.toLocaleLowerCase('tr'),yi=/[^aeıioöuü]y$/.test(l),v=yi?'i':[...l].reverse().find(c=>'aeıioöuü'.includes(c))||'e',end=yi||'aeıioöuü'.includes(l.slice(-1));return n+'’'+(end?'n':'')+({a:'ın',ı:'ın',e:'in',i:'in',o:'un',u:'un',ö:'ün',ü:'ün'}[v])}
-const meta=p=>[p.ing.length?`${p.ing.length} malzeme`:'',p.steps.length?`${p.steps.length} adım`:'',`${bookCount(p)} kişinin kitabında`].filter(Boolean).join(', ');
+const commentsOf=pid=>DB.comments.filter(c=>c.pid===pid).sort((a,b)=>a.t-b.t);
+const meta=p=>{const n=commentsOf(p.id).length;return [p.ing.length?`${p.ing.length} malzeme`:'',p.steps.length?`${p.steps.length} adım`:'',`${bookCount(p)} kişinin kitabında`,n?`${n} yorum`:''].filter(Boolean).join(', ')};
+
+/* ---------- nom points, levels, badges (computed from posts, books and comments) */
+const LEVELS=[[0,'Yeni komşu',null],[30,'Mutfak çırağı','apron:beyaz'],[80,'Ocak başı','hat:bandana'],[160,'Mahalle aşçısı','gl:kalp'],[300,'Muhtar','hat:tac']];
+const ITEM_NAME={'apron:beyaz':'Önlük','hat:bandana':'Bandana','gl:kalp':'Kalp gözlük','hat:tac':'Taç'};
+const LOCK=Object.fromEntries(LEVELS.map(([,,it],i)=>[it,i]).filter(([it])=>it));
+const levelOf=nom=>LEVELS.reduce((a,[n],i)=>nom>=n?i:a,0);
+const dayNo=t=>Math.floor((t-new Date(t).getTimezoneOffset()*60000)/864e5);
+function statsOf(uid){
+  const ps=DB.posts.filter(p=>p.uid===uid),pids=new Set(ps.map(p=>p.id));
+  const saved=DB.books.filter(b=>pids.has(b.post_id)&&b.user_id!==uid);
+  const recv=DB.comments.filter(c=>pids.has(c.pid)&&c.uid!==uid);
+  const mine=DB.comments.filter(c=>c.uid===uid);
+  const talked=new Set(mine.filter(c=>{const q=postById(c.pid);return q&&q.uid!==uid}).map(c=>c.pid)).size;
+  const perPost={};saved.forEach(b=>perPost[b.post_id]=(perPost[b.post_id]||0)+1);
+  const authors=new Set(DB.books.filter(b=>b.user_id===uid).map(b=>postById(b.post_id)?.uid).filter(a=>a&&a!==uid)).size;
+  const days=[...new Set(ps.map(p=>dayNo(p.t)))].sort((a,b)=>a-b);let run=0,best=0;days.forEach((d,i)=>{run=i&&d===days[i-1]+1?run+1:1;best=Math.max(best,run)});
+  const withIng=w=>ps.filter(p=>p.ing.some(i=>i.toLocaleLowerCase('tr').includes(w))).length;
+  const nom=ps.length*10+saved.length*5+recv.length*2+talked;
+  return {ps,saved,recv,mine,nom,lv:levelOf(nom),topSaved:Math.max(0,...Object.values(perPost)),authors,streak:best,
+    night:ps.some(p=>new Date(p.t).getHours()<4),pix:ps.some(pixCover),nohut:withIng('nohut'),chia:withIng('chia'),tahin:withIng('tahin')};
+}
+const BADGES=[
+  {k:'ilk',n:'İlk lokma',d:'İlk tarifini paylaş',c:'#f5b301',v:s=>[s.ps.length,1],i:["..x..x..",".x..x...","..x..x..","xxxxxxxx","xxxxxxxx",".xxxxxx.","..xxxx..","........"]},
+  {k:'defter',n:'Defter dolu',d:'10 tarif paylaş',c:'#2a5bd7',v:s=>[s.ps.length,10],i:[".xxxxxx.",".x....x.",".x.xx.x.",".x....x.",".x.xx.x.",".x....x.",".xxxxxx.","........"]},
+  {k:'tat',n:'Mahallenin tadı',d:'Bir tarifin 5 kişinin kitabına girsin',c:'#e2487a',v:s=>[s.topSaved,5],i:["........",".xx..xx.","xxxxxxxx","xxxxxxxx",".xxxxxx.","..xxxx..","...xx...","........"]},
+  {k:'komsu',n:'Komşu ağzı',d:'5 farklı komşunun tarifini kitabına ekle',c:'#3f9b3a',v:s=>[s.authors,5],i:["...xx...","..xxxx..",".xxxxxx.","xxxxxxxx",".xxxxxx.",".xx..xx.",".xx..xx.",".xx..xx."]},
+  {k:'laf',n:'Lafı bol',d:'20 yorum yaz',c:'#2aa198',v:s=>[s.mine.length,20],i:[".xxxxxx.","xxxxxxxx","xx.xx.xx","xxxxxxxx",".xxxxxx.","..xx....",".xx.....","........"]},
+  {k:'seri',n:'Seri',d:'7 gün üst üste paylaş',c:'#f08a24',v:s=>[s.streak,7],i:["...x....","...xx...","..xxx.x.","..xxxxx.",".xxxxxxx",".xxx.xxx",".xx...xx","..xxxxx."]},
+  {k:'gece',n:'Gece kuşu',d:'Gece 00.00 ile 04.00 arasında paylaş',c:'#1f2a5c',v:s=>[+s.night,1],i:["...xxx..","..xxx...",".xxx....",".xxx....",".xxx....",".xxxx...","..xxxxx.","...xxx.."]},
+  {k:'piksel',n:'Piksel ruhlu',d:'Akışta piksel görseli seç',c:'#9d28c9',v:s=>[+s.pix,1],i:["xx..xx..","xx..xx..","..xx..xx","..xx..xx","xx..xx..","xx..xx..","..xx..xx","..xx..xx"]},
+  {k:'nohut',n:'Nohut sever',d:'Nohutlu 3 tarif paylaş',c:'#c9a65a',v:s=>[s.nohut,3],i:["........","..xxx...",".xxxxx..",".xxxxxx.",".xxxxxx.","..xxxxx.","...xxx..","........"]},
+  {k:'chia',n:'Chia’cı',d:'Chialı 3 tarif paylaş',c:'#5a5a66',v:s=>[s.chia,3],i:[".x...x..","...x...x","x.....x.","..x.x...",".....x..","x..x...x","..x...x.",".x..x..."]},
+  {k:'tahin',n:'Tahinci',d:'Tahinli 3 tarif paylaş',c:'#b97a3c',v:s=>[s.tahin,3],i:["...xx...","...xx...","..xxxx..",".xxxxxx.",".xxxxxx.","xxxxxxxx",".xxxxxx.","..xxxx.."]}];
+const earned=s=>BADGES.filter(b=>{const [a,g]=b.v(s);return a>=g});
+function badgeSVG(b,on,s=4){
+  const g=Array.from({length:12},(_,y)=>Array.from({length:12},(_,x)=>((x-5.5)**2+(y-5.5)**2<=36.5)?(on?b.c:'#c9c6cf'):null));
+  b.i.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='x')g[y+2][x+2]=on?'#fff':'#ecebef'}));
+  return pxsvg(g,s,b.n);
+}
 const upsertProfile=p=>{const i=DB.profiles.findIndex(x=>x.id===p.id);if(i<0)DB.profiles.push(p);else DB.profiles[i]=p};
-async function reload(){const d=await api.loadAll();DB.profiles=d.profiles;DB.posts=d.posts;DB.books=d.books}
+async function reload(){const d=await api.loadAll();DB.profiles=d.profiles;DB.posts=d.posts;DB.books=d.books;DB.comments=d.comments||[];DB.noCom=!!d.noCom}
 
 /* ---------- backend: Supabase when config.js has keys, otherwise a local test mode in this browser */
 const CFG=window.NOMHOOD||{};
@@ -340,6 +418,7 @@ function trErr(e){
   return 'Bir şey ters gitti: '+m;
 }
 const fromProfile=r=>({id:r.id,name:r.name,bio:r.bio||'',av:{...AV({}),...(r.av||{})},spot:r.spot??0,demo:!!r.is_demo});
+const fromComment=r=>({id:r.id,pid:r.post_id,uid:r.user_id,body:r.body,t:Date.parse(r.created_at)});
 const fromPost=r=>({id:r.id,uid:r.user_id,title:r.title,dish:r.dish,photo:r.photo_url||null,pixel:r.pixel_url||null,cover:r.cover||'photo',ing:tidy(r.ingredients),steps:tidy(r.steps),t:Date.parse(r.created_at)});
 function supaApi(){
   const sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
@@ -351,8 +430,8 @@ function supaApi(){
     async signIn(email,password){const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error},
     async signOut(){await sb.auth.signOut()},
     async loadAll(){
-      const [p,q,b]=await Promise.all([sb.from('profiles').select('*'),sb.from('posts').select('*').order('created_at',{ascending:false}).limit(500),sb.from('book_entries').select('user_id,post_id')]);
-      return {profiles:ok(p).map(fromProfile),posts:ok(q).map(fromPost),books:ok(b)};
+      const [p,q,b,c]=await Promise.all([sb.from('profiles').select('*'),sb.from('posts').select('*').order('created_at',{ascending:false}).limit(500),sb.from('book_entries').select('user_id,post_id'),sb.from('comments').select('id,post_id,user_id,body,created_at').order('created_at',{ascending:true}).limit(5000)]);
+      return {profiles:ok(p).map(fromProfile),posts:ok(q).map(fromPost),books:ok(b),comments:c.error?[]:c.data.map(fromComment),noCom:!!c.error};
     },
     async createProfile(id,f){return fromProfile(ok(await sb.from('profiles').upsert({id,name:f.name,bio:f.bio,av:f.av}).select().single()))},
     async updateProfile(id,f){return fromProfile(ok(await sb.from('profiles').update({name:f.name,bio:f.bio,av:f.av}).eq('id',id).select().single()))},
@@ -361,6 +440,8 @@ function supaApi(){
     async deletePost(id){ok(await sb.from('posts').delete().eq('id',id))},
     async addBook(uid,pid){ok(await sb.from('book_entries').insert({user_id:uid,post_id:pid}))},
     async removeBook(uid,pid){ok(await sb.from('book_entries').delete().eq('user_id',uid).eq('post_id',pid))},
+    async addComment(uid,pid,body){return fromComment(ok(await sb.from('comments').insert({user_id:uid,post_id:pid,body}).select().single()))},
+    async deleteComment(id){ok(await sb.from('comments').delete().eq('id',id))},
     async uploadPhoto(uid,dataUrl){const png=dataUrl.startsWith('data:image/png'),blob=await (await fetch(dataUrl)).blob(),path=`${uid}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${png?'png':'jpg'}`;ok(await sb.storage.from('photos').upload(path,blob,{contentType:png?'image/png':'image/jpeg'}));return sb.storage.from('photos').getPublicUrl(path).data.publicUrl},
     onSignedOut(fn){sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')fn()})}
   };
@@ -373,6 +454,7 @@ function localApi(){
     profiles:DEMO_USERS.map(u=>({id:u.id,name:u.name,bio:u.bio,av:u.av,spot:u.spot,demo:true})),
     posts:DEMO_POSTS.map(p=>({id:p.id,uid:p.uid,title:p.title,dish:p.dish,photo:null,ing:p.ing,steps:p.steps,t:now-p.m*60000})),
     books:Object.entries(DEMO_BOOK).flatMap(([u,ps])=>ps.map(p=>({user_id:u,post_id:p})))};save()}
+  if(!st.comments){const now=Date.now();st.comments=DEMO_COMMENTS.map(([pid,uid,body,m],i)=>({id:'c'+i,pid,uid,body,t:now-m*60000})).filter(c=>st.posts.some(p=>p.id===c.pid));save()}
   for(const u of DEMO_USERS){const p=st.profiles.find(p=>p.id===u.id);if(p)Object.assign(p,{name:u.name,bio:u.bio,av:u.av,demo:true})}
   const dupName=(n,id)=>st.profiles.some(p=>p.id!==id&&p.name.toLocaleLowerCase('tr')===n.toLocaleLowerCase('tr'));
   return {
@@ -381,23 +463,26 @@ function localApi(){
     async signUp(email,password,name){await wait();if(password.length<6)throw new Error('Password should be at least 6 characters');if(Object.values(st.accounts).some(a=>a.email===email))throw new Error('User already registered');const id='u'+newId();st.accounts[id]={id,email,name};st.session=id;save();return {needsConfirm:false}},
     async signIn(email){await wait();const a=Object.values(st.accounts).find(a=>a.email===email);if(!a)throw new Error('Invalid login credentials');st.session=a.id;save()},
     async signOut(){st.session=null;save()},
-    async loadAll(){await wait();return clone({profiles:st.profiles,posts:[...st.posts].sort((a,b)=>b.t-a.t).map(p=>({...p,ing:tidy(p.ing),steps:tidy(p.steps)})),books:st.books})},
+    async loadAll(){await wait();return clone({profiles:st.profiles,posts:[...st.posts].sort((a,b)=>b.t-a.t).map(p=>({...p,ing:tidy(p.ing),steps:tidy(p.steps)})),books:st.books,comments:st.comments})},
     async createProfile(id,f){await wait();if(dupName(f.name,id))throw new Error('duplicate key profiles_name_lower');const p={id,name:f.name,bio:f.bio,av:f.av,spot:Math.max(-1,...st.profiles.map(p=>p.spot))+1};st.profiles.push(p);save();return clone(p)},
     async updateProfile(id,f){await wait();if(dupName(f.name,id))throw new Error('duplicate key profiles_name_lower');const p=st.profiles.find(p=>p.id===id);Object.assign(p,{name:f.name,bio:f.bio,av:f.av});save();return clone(p)},
     async addPost(uid,f){await wait();const p={id:'m'+newId(),uid,title:f.title,dish:f.dish,photo:f.photo||null,pixel:f.pixel||null,cover:f.cover||'photo',ing:f.ing,steps:f.steps,t:Date.now()};st.posts.push(p);save();return clone(p)},
     async updatePost(id,f){await wait();const p=st.posts.find(p=>p.id===id);Object.assign(p,{title:f.title,dish:f.dish,photo:f.photo||null,pixel:f.pixel||null,cover:f.cover||'photo',ing:f.ing,steps:f.steps});save();return clone(p)},
-    async deletePost(id){await wait();st.posts=st.posts.filter(p=>p.id!==id);st.books=st.books.filter(b=>b.post_id!==id);save()},
+    async deletePost(id){await wait();st.posts=st.posts.filter(p=>p.id!==id);st.books=st.books.filter(b=>b.post_id!==id);st.comments=st.comments.filter(c=>c.pid!==id);save()},
     async addBook(uid,pid){await wait();if(!st.books.some(b=>b.user_id===uid&&b.post_id===pid))st.books.push({user_id:uid,post_id:pid});save()},
     async removeBook(uid,pid){await wait();st.books=st.books.filter(b=>!(b.user_id===uid&&b.post_id===pid));save()},
-    async uploadPhoto(uid,dataUrl){return dataUrl}
+    async uploadPhoto(uid,dataUrl){return dataUrl},
+    async addComment(uid,pid,body){await wait();const c={id:'c'+newId(),pid,uid,body,t:Date.now()};st.comments.push(c);save();return clone(c)},
+    async deleteComment(id){await wait();st.comments=st.comments.filter(c=>c.id!==id);save()}
   };
 }
 const api=REAL?supaApi():localApi();
 
 /* ---------- icons */
-const I={feed:'<path d="M4 6h16M4 12h16M4 18h10"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5V4.5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
+const I={feed:'<path d="M4 6h16M4 12h16M4 18h10"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M4 20.5V4.5"/>',rank:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'};
 const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 const BM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+const LOCKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const CHEV='<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 
 /* ---------- street strip */
@@ -457,7 +542,7 @@ function mapSVG(){
 }
 
 /* ---------- shell */
-const NAV=[['feed','Akış','feed'],['map','Mahalle','map'],['book','Tarif kitabım','book'],['me','Profil','me']];
+const NAV=[['feed','Akış','feed'],['map','Mahalle','map'],['book','Tarif kitabım','book'],['rank','Sıralama','rank'],['me','Profil','me']];
 const curNav=()=>S.view==='profile'&&S.arg===S.session?'me':S.view==='avatar'?'me':S.view;
 function renderShell(){
   const m=me(),c=curNav();
@@ -473,7 +558,7 @@ function bookList(limit){
 }
 function renderRight(){
   const m=me();if(!m){$('#right').innerHTML='';return}
-  $('#right').innerHTML=`<section class="box"><div style="display:flex;gap:14px;align-items:center"><div class="stage" style="width:96px;height:124px;padding-bottom:8px">${fullAv(m,5)}</div><div><h2 class="st">Avatarın</h2><span class="sub">Tür, yüz, saç, kıyafet ve aksesuar ayrı katmanlar.</span><button class="btn ghost" style="margin-top:10px" data-act="edit">Düzenle</button></div></div></section>
+  $('#right').innerHTML=`<section class="box"><div style="display:flex;gap:14px;align-items:center"><div class="stage" style="width:96px;height:124px;padding-bottom:8px">${fullAv(m,5)}</div><div><h2 class="st">Avatarın</h2><span class="sub">${(()=>{const s=statsOf(m.id);return `${LEVELS[s.lv][1]}, ${s.nom} nom`})()}</span><button class="btn ghost" style="margin-top:10px" data-act="edit">Düzenle</button></div></div></section>
   <section class="box" style="padding:12px 10px"><div class="between" style="padding:2px 6px 6px"><h2 class="st">Tarif kitapları</h2><button class="lnk" data-go="book">Hepsi</button></div>${bookList(5)}</section>`;
 }
 
@@ -504,14 +589,24 @@ const V={
     <h2 class="st" style="margin-top:28px">Başkalarının kitapları</h2><div style="margin-top:6px">${bookList(50)}</div></div>`;
   },
   profile(uid){
-    const u=userById(uid),mine=uid===S.session,ps=postsOf(uid),bk=bookOf(uid);
+    const u=userById(uid),mine=uid===S.session,ps=postsOf(uid),bk=bookOf(uid),st=statsOf(uid),got=earned(st),nx=LEVELS[st.lv+1];
     const list=S.profTab==='book'?bk.map(({p,own})=>tile(p,own?(mine?'Senin tarifin':esc(u.name)+' paylaştı'):esc(gen(userById(p.uid).name))+' tarifi')):ps.map(p=>tile(p,ago(age(p))));
-    return `<div class="col wide"><div class="prof"><div class="stage" style="width:128px;height:168px;padding-bottom:12px">${fullAv(u,6,u.name+' avatarı')}</div><div><h1 class="vt">${esc(u.name)}</h1>${u.bio?`<p style="margin:6px 0 0;color:var(--soft)">${esc(u.bio)}</p>`:''}<div class="stats"><span><b>${ps.length}</b> paylaşım</span><span><b>${bk.length}</b> tarif kitabında</span></div>${mine?'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-act="edit">Profili düzenle</button><button class="btn ghost" data-act="logout">Çıkış yap</button></div>':''}</div></div>
-    <div class="seg" role="group" aria-label="Profil sekmeleri" style="margin-top:22px;max-width:360px">${[['posts','Paylaşımlar'],['book','Tarif kitabı']].map(([k,t])=>`<button data-pt2="${k}" aria-pressed="${S.profTab===k}">${t}</button>`).join('')}</div>
+    return `<div class="col wide"><div class="prof"><div class="stage" style="width:128px;height:168px;padding-bottom:12px">${fullAv(u,6,u.name+' avatarı')}</div><div><h1 class="vt">${esc(u.name)}</h1>${u.bio?`<p style="margin:6px 0 0;color:var(--soft)">${esc(u.bio)}</p>`:''}<div class="stats"><span><b>${ps.length}</b> paylaşım</span><span><b>${bk.length}</b> tarif kitabında</span></div>
+    <div class="lvl"><div class="lt"><b>${LEVELS[st.lv][1]}</b><span><b style="font:inherit;color:inherit;font-weight:800">${st.nom}</b> nom</span></div><div class="bar" role="progressbar" aria-label="Sonraki seviye" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${nx?Math.round((st.nom-LEVELS[st.lv][0])/(nx[0]-LEVELS[st.lv][0])*100):100}"><i style="width:${nx?Math.round((st.nom-LEVELS[st.lv][0])/(nx[0]-LEVELS[st.lv][0])*100):100}%"></i></div><small>${nx?`${nx[1]} olmak için ${nx[0]-st.nom} nom daha${mine?`. Açılacak: ${ITEM_NAME[nx[2]]}`:''}`:'En yüksek seviye'}</small></div>${mine?'<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-act="edit">Profili düzenle</button><button class="btn ghost" data-act="logout">Çıkış yap</button></div>':''}</div></div>
+    <div class="between" style="margin-top:22px"><h2 class="st">Rozetler</h2><span class="sub">${got.length}/${BADGES.length}</span></div>
+    ${mine?`<div class="badges">${BADGES.map(b=>{const [a,g]=b.v(st),on=a>=g;return `<div class="bdg${on?'':' off'}">${badgeSVG(b,on)}<b>${b.n}</b><small>${on?b.d:g>1?`${b.d} (${Math.min(a,g)}/${g})`:b.d}</small></div>`}).join('')}</div>`:got.length?`<div class="badges">${got.map(b=>`<div class="bdg">${badgeSVG(b,true)}<b>${b.n}</b><small>${b.d}</small></div>`).join('')}</div>`:'<p class="note">Henüz rozet yok.</p>'}
+    <div class="seg" role="group" aria-label="Profil sekmeleri" style="margin-top:26px;max-width:360px">${[['posts','Paylaşımlar'],['book','Tarif kitabı']].map(([k,t])=>`<button data-pt2="${k}" aria-pressed="${S.profTab===k}">${t}</button>`).join('')}</div>
     ${list.length?`<div class="grid">${list.join('')}</div>`:`<p class="empty">${S.profTab==='posts'?(mine?'Henüz bir şey paylaşmadın. Bugün ne pişirdin?':'Henüz paylaşım yok.'):'Kitap henüz boş.'}</p>`}</div>`;
   },
+  rank(){
+    const list=users().map(u=>({u,s:statsOf(u.id)})).sort((a,b)=>b.s.nom-a.s.nom||a.u.name.localeCompare(b.u.name,'tr'));
+    return `<div class="col"><h1 class="vt">Sıralama</h1><p class="note" style="margin-top:6px">Tarif paylaşmak 10 nom, tarifinin bir kitaba girmesi 5, tarifine gelen her yorum 2, başkasının tarifine yorum yazmak 1 nom.</p>
+    <div style="margin-top:14px">${list.map(({u,s},i)=>`<button class="rk${u.id===S.session?' you':''}" data-prof="${esc(u.id)}"><span class="n">${i+1}</span>${head(u,40)}<span><b>${esc(u.name)}</b><span class="sub">${LEVELS[s.lv][1]}, ${earned(s).length} rozet</span></span><span class="pts">${s.nom} nom</span></button>`).join('')}</div>
+    <h2 class="st" style="margin-top:28px">Seviyeler</h2><ul class="lvls">${LEVELS.map(([n,t,it])=>`<li><b>${t}</b><span>${n} nom${it?`, açar: ${ITEM_NAME[it]}`:''}</span></li>`).join('')}</ul></div>`;
+  },
   avatar(){
-    const d=draft,sp=d.sp,chip=(k,v,t)=>`<button class="opt${d[k]===v?' on':''}" data-av="${k}:${v}" aria-pressed="${d[k]===v}">${t}</button>`,sw=(k,list,lab)=>list.map((c,i)=>`<button class="sw${d[k]===i?' on':''}" data-av="${k}:${i}" aria-label="${lab} ${i+1}" aria-pressed="${d[k]===i}" style="background:${c}"></button>`).join('');
+    const lv=me()?statsOf(me().id).lv:0;
+    const d=draft,sp=d.sp,lchip=(k,v,t)=>{const need=LOCK[k+':'+v];return need&&lv<need&&d[k]!==v?`<button class="opt lk" disabled>${LOCKI}${t} <small>${LEVELS[need][1]}</small></button>`:chip(k,v,t)},chip=(k,v,t)=>`<button class="opt${d[k]===v?' on':''}" data-av="${k}:${v}" aria-pressed="${d[k]===v}">${t}</button>`,sw=(k,list,lab)=>list.map((c,i)=>`<button class="sw${d[k]===i?' on':''}" data-av="${k}:${i}" aria-label="${lab} ${i+1}" aria-pressed="${d[k]===i}" style="background:${c}"></button>`).join('');
     const spec=(k,t)=>{const prev=fix({...d,sp:k});return `<button class="spt${sp===k?' on':''}" data-av="sp:${k}" aria-pressed="${sp===k}">${pxsvg(compose(prev),4)}${t}</button>`};
     const tones=sp==='insan'?SKIN:sp==='kedi'?FUR:CREC,toneLab=sp==='insan'?'Ten':sp==='kedi'?'Kürk':'Renk';
     const eyesOpts=sp==='yaratik'?[['tek','Tek göz'],['iki','İki göz'],['uc','Üç göz']]:[['nokta','Nokta'],['buyuk','Büyük'],['mutlu','Mutlu']];
@@ -522,8 +617,8 @@ const V={
     <div class="grp"><h3>Vücut</h3><div class="ol"><span>${toneLab}</span>${sw('tone',tones,toneLab)}</div>${sp!=='yaratik'?`<div class="ol"><span>Tip</span>${chip('body','ince','İnce')}${chip('body','orta','Orta')}${chip('body','genis','Geniş')}</div>`:''}${sp==='kedi'?`<div class="ol"><span>Desen</span>${chip('pat','duz','Düz')}${chip('pat','cizgili','Çizgili')}</div>`:''}</div>
     <div class="grp"><h3>Yüz</h3><div class="ol"><span>Göz</span>${eyesOpts.map(([v,t])=>chip('eyes',v,t)).join('')}</div><div class="ol"><span>Ağız</span>${chip('mouth','gulumseme','Gülümseme')}${chip('mouth','duz','Düz')}${chip('mouth','saskin','Şaşkın')}</div></div>
     ${sp==='insan'?`<div class="grp"><h3>Saç</h3><div class="ol"><span>Model</span>${chip('hair','kisa','Kısa')}${chip('hair','topuz','Topuz')}${chip('hair','uzun','Uzun')}${chip('hair','kivircik','Kıvırcık')}${chip('hair','kel','Kel')}</div><div class="ol"><span>Renk</span>${sw('hc',HAIRC,'Saç rengi')}</div></div>`:''}
-    <div class="grp"><h3>Kıyafet</h3><div class="ol"><span>${sp==='kedi'?'Önlük':sp==='yaratik'?'Kuşak':'Üst'}</span>${sw('top',SHIRT,'Kıyafet rengi')}</div>${sp==='insan'?`<div class="ol"><span>Alt</span>${sw('bottom',PANTS,'Alt rengi')}</div>`:''}</div>
-    <div class="grp"><h3>Aksesuar</h3><div class="ol"><span>Şapka</span>${chip('hat','yok','Yok')}${chip('hat','asci','Aşçı şapkası')}${chip('hat','bere','Bere')}${chip('hat','kulaklik','Kulaklık')}</div><div class="ol"><span>Gözlük</span>${chip('gl','yok','Yok')}${chip('gl','yuvarlak','Yuvarlak')}${chip('gl','gunes','Güneş')}</div></div>
+    <div class="grp"><h3>Kıyafet</h3><div class="ol"><span>${sp==='kedi'?'Önlük':sp==='yaratik'?'Kuşak':'Üst'}</span>${sw('top',SHIRT,'Kıyafet rengi')}</div>${sp==='insan'?`<div class="ol"><span>Alt</span>${sw('bottom',PANTS,'Alt rengi')}</div>`:''}<div class="ol"><span>Önlük</span>${chip('apron','yok','Yok')}${lchip('apron','beyaz','Önlük')}</div></div>
+    <div class="grp"><h3>Aksesuar</h3><div class="ol"><span>Şapka</span>${chip('hat','yok','Yok')}${chip('hat','asci','Aşçı şapkası')}${chip('hat','bere','Bere')}${chip('hat','kulaklik','Kulaklık')}${lchip('hat','bandana','Bandana')}${lchip('hat','tac','Taç')}</div><div class="ol"><span>Gözlük</span>${chip('gl','yok','Yok')}${chip('gl','yuvarlak','Yuvarlak')}${chip('gl','gunes','Güneş')}${lchip('gl','kalp','Kalp')}</div></div>
     <button class="btn pri wide" style="margin-top:18px" data-act="saveav">${onboard?'Mahalleye gir':'Kaydet'}</button>
     </div></div></div>`;
   }
@@ -534,8 +629,20 @@ function bookGrid(){
   if(!list.length)return `<p class="empty">${all.length?'Aramana uyan tarif yok.':'Kitabın boş. Akışta beğendiğin bir tarifi ekle ya da kendi tarifini paylaş.'}</p>`;
   return `<div class="grid">${list.map(({p,own})=>tile(p,own?'Senin tarifin':esc(gen(userById(p.uid).name))+' tarifi')).join('')}</div>`;
 }
+let lastProg=null;
+function checkProgress(){
+  const m=me();if(!m){lastProg=null;return}
+  const s=statsOf(m.id),bs=earned(s).map(b=>b.k),cur={id:m.id,lv:s.lv,bs};
+  if(lastProg&&lastProg.id===m.id){
+    const nb=BADGES.filter(b=>bs.includes(b.k)&&!lastProg.bs.includes(b.k));
+    if(s.lv>lastProg.lv)setTimeout(()=>toast(`Seviye atladın: ${LEVELS[s.lv][1]}. Avatarına ${ITEM_NAME[LEVELS[s.lv][2]]} açıldı.`),2500);
+    else if(nb.length)setTimeout(()=>toast(`Yeni rozet: ${nb.map(b=>b.n).join(', ')}`),2500);
+  }
+  lastProg=cur;
+}
 function render(keepScroll){
   const main=$('#main'),st=main.scrollTop;
+  checkProgress();
   renderShell();
   main.innerHTML=(me()||(onboard&&S.view==='avatar'&&draft))?V[S.view](S.arg):'';
   if(keepScroll)main.scrollTop=st;
@@ -558,7 +665,7 @@ function randomAv(){
   const sp=pick(['insan','insan','kedi','yaratik']);
   return fix({sp,tone:Math.floor(Math.random()*5),body:pick(['ince','orta','genis']),hair:pick(['kisa','topuz','uzun','kivircik','kel']),hc:Math.floor(Math.random()*HAIRC.length),eyes:sp==='yaratik'?pick(['tek','iki','uc']):pick(['nokta','buyuk','mutlu']),mouth:pick(['gulumseme','duz','saskin']),top:Math.floor(Math.random()*SHIRT.length),bottom:Math.floor(Math.random()*PANTS.length),hat:pick(['yok','yok','asci','bere','kulaklik']),gl:pick(['yok','yok','yuvarlak','gunes']),pat:pick(['duz','cizgili'])});
 }
-const avKeys=['sp','tone','body','hair','hc','eyes','mouth','top','bottom','hat','gl','pat'];
+const avKeys=['sp','tone','body','hair','hc','eyes','mouth','top','bottom','hat','gl','pat','apron'];
 async function saveAv(){
   if(busy)return;
   const name=draft.name.trim(),bio=draft.bio.trim(),errEl=$('#av-err');
@@ -589,7 +696,14 @@ function recipeHTML(id){
   <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px">${own?'<span class="mine">Senin tarifin, kitabında</span>':bookBtn(p,inBook(p.id))}<span class="sub" style="font-size:14px">${bookCount(p)} kişinin kitabında</span></div>
   ${p.ing.length?`<h3>Malzemeler</h3><ul class="ing">${p.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
   ${p.steps.length?`<h3>Yapılışı</h3><ol class="steps">${p.steps.map(i=>`<li>${esc(i)}</li>`).join('')}</ol>`:''}
-  ${own?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><button class="btn pri" data-edit="${esc(p.id)}">Düzenle</button><button class="btn ghost" data-del="${esc(p.id)}">Paylaşımı sil</button></div>`:''}`;
+  ${own?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><button class="btn pri" data-edit="${esc(p.id)}">Düzenle</button><button class="btn ghost" data-del="${esc(p.id)}">Paylaşımı sil</button></div>`:''}
+  ${commentsHTML(p)}`;
+}
+function commentsHTML(p){
+  if(DB.noCom)return '<h3>Yorumlar</h3><p class="note">Yorumlar için veritabanı güncellemesi eksik: Supabase SQL Editor’da yorumlar.sql dosyasını çalıştır.</p>';
+  const cs=commentsOf(p.id),m=me();
+  return `<h3 id="yorumlar">Yorumlar${cs.length?` (${cs.length})`:''}</h3><div class="cms">${cs.length?cs.map(c=>{const u=userById(c.uid),can=m&&(c.uid===m.id||p.uid===m.id);return `<div class="cm">${head(u,32)}<div><div class="cmh"><button data-prof="${esc(u.id)}">${esc(u.name)}</button><span class="sub">${ago(age(c))}</span></div><p>${esc(c.body)}</p></div>${can&&!String(c.id).startsWith('tmp')?`<button class="x" data-delc="${esc(c.id)}">Sil</button>`:''}</div>`}).join(''):'<p class="note" style="margin-top:0">Henüz yorum yok. İlk yorumu sen yaz.</p>'}</div>
+  <form id="cf" data-pid="${esc(p.id)}" novalidate><textarea id="c-body" class="t" rows="1" maxlength="500" placeholder="Yorum yaz" aria-label="Yorum yaz"></textarea><button class="btn pri" type="submit">Gönder</button></form><p id="c-err" class="err" hidden></p>`;
 }
 const openRecipe=id=>{openModal(recipeHTML(id));modalPid=id};
 function openShare(p){
@@ -620,7 +734,7 @@ function toast(msg,undo){
 }
 
 /* ---------- actions (cache updates first, then the backend; rolled back on error) */
-function refreshUI(pid){render(true);if(!modal.hidden&&modalPid&&modalPid===pid)mc.innerHTML=recipeHTML(pid)}
+function refreshUI(pid){render(true);if(!modal.hidden&&modalPid&&modalPid===pid){const dr=$('#c-body')?.value||'',foc=document.activeElement?.id==='c-body',sh=modal.querySelector('.sheet'),sc=sh.scrollTop;mc.innerHTML=recipeHTML(pid);sh.scrollTop=sc;const t2=$('#c-body');if(t2){t2.value=dr;if(foc)t2.focus()}}}
 async function toggleBook(pid){
   const m=me();if(!m)return;
   const has=DB.books.some(b=>b.user_id===m.id&&b.post_id===pid);
@@ -629,11 +743,26 @@ async function toggleBook(pid){
   try{if(has)await withTimeout(api.removeBook(m.id,pid));else await withTimeout(api.addBook(m.id,pid));toast(has?'Kitabından çıkarıldı':'Tarif kitabına eklendi')}
   catch(e){set(has);toast(trErr(e))}
 }
+async function submitComment(f){
+  const ta=$('#c-body'),body=ta.value.trim(),pid=f.dataset.pid,m=me(),err=$('#c-err');
+  if(!m||!body)return;
+  ta.value='';if(err)err.hidden=true;
+  const tmp={id:'tmp'+newId(),pid,uid:m.id,body,t:Date.now()};
+  DB.comments.push(tmp);refreshUI(pid);
+  try{const c=await withTimeout(api.addComment(m.id,pid,body));const i=DB.comments.indexOf(tmp);if(i>=0)DB.comments[i]=c;refreshUI(pid)}
+  catch(e){DB.comments=DB.comments.filter(c=>c!==tmp);refreshUI(pid);const t2=$('#c-body');if(t2)t2.value=body;const e2=$('#c-err');if(e2){e2.textContent=trErr(e);e2.hidden=false}}
+}
+function delComment(id){
+  const c=DB.comments.find(x=>x.id===id);if(!c)return;
+  DB.comments=DB.comments.filter(x=>x!==c);refreshUI(c.pid);
+  const timer=setTimeout(async()=>{try{await api.deleteComment(id)}catch(e){DB.comments.push(c);refreshUI(c.pid);toast(trErr(e))}},5200);
+  toast('Yorum silindi',()=>{clearTimeout(timer);DB.comments.push(c);refreshUI(c.pid)});
+}
 function delPost(id){
   const i=DB.posts.findIndex(p=>p.id===id);if(i<0)return;
-  const [gone]=DB.posts.splice(i,1),bk=DB.books.filter(b=>b.post_id===id);
-  DB.books=DB.books.filter(b=>b.post_id!==id);closeModal();render(true);
-  const restore=()=>{DB.posts.splice(i,0,gone);DB.books.push(...bk);render(true)};
+  const [gone]=DB.posts.splice(i,1),bk=DB.books.filter(b=>b.post_id===id),cm=DB.comments.filter(c=>c.pid===id);
+  DB.books=DB.books.filter(b=>b.post_id!==id);DB.comments=DB.comments.filter(c=>c.pid!==id);closeModal();render(true);
+  const restore=()=>{DB.posts.splice(i,0,gone);DB.books.push(...bk);DB.comments.push(...cm);render(true)};
   const timer=setTimeout(async()=>{try{await api.deletePost(id)}catch(e){restore();toast(trErr(e))}},5200);
   toast('Paylaşım silindi',()=>{clearTimeout(timer);restore()});
 }
@@ -668,7 +797,7 @@ async function logout(){
 }
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-prof],[data-open],[data-book],[data-act],[data-del],[data-edit],[data-bt],[data-pt2],[data-av],[data-mode]');
+  const t=e.target.closest('[data-go],[data-prof],[data-open],[data-book],[data-act],[data-del],[data-delc],[data-edit],[data-bt],[data-pt2],[data-av],[data-mode]');
   if(!t)return;const d=t.dataset;
   if(d.mode){authMode=d.mode;renderAuth();return}
   if(!me()&&!(onboard&&(d.av||d.act==='random'||d.act==='saveav')))return;
@@ -678,6 +807,7 @@ document.addEventListener('click',e=>{
   else if(d.open)openRecipe(d.open);
   else if(d.book)toggleBook(d.book);
   else if(d.del)delPost(d.del);
+  else if(d.delc)delComment(d.delc);
   else if(d.bt){S.bookTab=d.bt;render(true)}
   else if(d.pt2){S.profTab=d.pt2;render(true)}
   else if(d.av){const [k,v]=d.av.split(':');draft[k]=/^\d+$/.test(v)?+v:v;draft=fix(draft);render(true)}
@@ -689,6 +819,7 @@ document.addEventListener('click',e=>{
   else if(d.act==='saveav')saveAv();
 });
 document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='c-body'){e.preventDefault();e.target.form.requestSubmit();return}
   if(e.key==='Escape'&&!modal.hidden){closeModal();return}
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('svg [tabindex]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
 });
@@ -714,6 +845,7 @@ document.addEventListener('submit',e=>{
   e.preventDefault();
   if(e.target.id==='sf')submitShare(e.target);
   if(e.target.id==='af')authSubmit();
+  if(e.target.id==='cf')submitComment(e.target);
 });
 
 /* ---------- sign in / sign up */
@@ -758,7 +890,7 @@ async function afterLogin(){
 async function quietRefresh(){
   if(!S.session||busy||!me()||S.view==='avatar')return;
   const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;
-  try{await reload();render(true);if(!modal.hidden&&modalPid)mc.innerHTML=recipeHTML(modalPid)}catch(e){}
+  try{await reload();render(true);if(!modal.hidden&&modalPid){const dr=$('#c-body')?.value||'',sc=modal.querySelector('.sheet').scrollTop;mc.innerHTML=recipeHTML(modalPid);const t2=$('#c-body');if(t2)t2.value=dr;modal.querySelector('.sheet').scrollTop=sc}}catch(e){}
 }
 
 /* ---------- boot */
