@@ -7,7 +7,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#9d28c9">
+<meta name="theme-color" content="#0b0b12">
+<meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nomhood">
@@ -21,7 +22,7 @@
    COLOUR white ground, orchid purple primary, food colours in the dish tiles, pixel greens in the world
    TYPE Pixelify Sans for the logo and in-world labels + Onest for the interface
    LAYOUT sidebar | feed | right rail on a laptop; sidebar | feed near 720px; top bar + bottom tabs on a phone */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#131417);--side:light-dark(#f7f6f3,#18191d);--card:light-dark(#fff,#1c1d22);--ink:light-dark(#1f1f1f,#f0f0f2);--soft:light-dark(#6b6b6b,#a3a3ad);--line:light-dark(#e8e5df,#2c2d34);--chip:light-dark(#f1efea,#25262c);--pri:#9d28c9;--pri-dk:#7f1ea6;--pri-ink:light-dark(#8a1fb3,#dba8f5);--pri-soft:light-dark(#f6e8fc,#321b42)}
+:root{color-scheme:dark;--bg:#0b0b12;--side:#111119;--card:#15151f;--ink:#f0f0f2;--soft:#a3a3ad;--line:#262634;--chip:#1d1d29;--pri:#b48cff;--pri-dk:#9a6ef0;--pri-ink:#c3a3ff;--pri-soft:#2a2240;--on-pri:#0b0b12}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -39,7 +40,7 @@ svg.px{display:block;shape-rendering:crispEdges}
 .nav[aria-current=page]{background:var(--pri-soft);color:var(--pri-ink);font-weight:700}
 .grow{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;white-space:nowrap}
-.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
 .btn.pri:hover{background:var(--pri-dk)}
 .btn.ghost{border-color:var(--line)}
 .btn.wide{width:100%}
@@ -67,7 +68,7 @@ svg.px{display:block;shape-rendering:crispEdges}
 .tt{display:block;border:0;background:none;padding:0;font-size:20px;font-weight:800;letter-spacing:-.01em;text-align:left}
 .ct small{font-size:13px;color:var(--soft)}
 .bk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;font-size:14px;white-space:nowrap}
-.bk.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.bk.on{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
 .bk svg{width:18px;height:18px}
 .mine{font-size:14px;font-weight:700;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin-top:14px}
@@ -147,7 +148,11 @@ img.pix{image-rendering:crisp-edges;image-rendering:pixelated}
 .duo img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.6);transform:scale(1.15)}
 .duo figcaption{position:absolute;left:8px;bottom:8px;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700}
 @media(max-width:600px){.duo img.fg{height:240px}}
-.err{color:#b3261e;font-weight:700;margin:10px 0 0}
+.logo .lo svg{display:inline-block;width:.6em;height:auto;vertical-align:-.04em;margin:0 .04em}
+.logo{white-space:nowrap}
+.fam{margin:8px 0 4px}
+.fam svg{width:96px;height:auto;display:block}
+.err{color:#ff7b7b;font-weight:700;margin:10px 0 0}
 .lvl{margin:2px 0 12px;max-width:360px}
 .lvl .lt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .lvl .lt b{font:700 18px/1.2 'Pixelify Sans',monospace;color:var(--pri-ink)}
@@ -181,10 +186,10 @@ img.pix{image-rendering:crisp-edges;image-rendering:pixelated}
 .opt.lk{opacity:.55;cursor:not-allowed;display:inline-flex;align-items:center;gap:5px}
 .opt.lk svg{width:13px;height:13px}
 .opt small{font-weight:500;color:var(--soft)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:50;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:16px;background:#1f1f1f;color:#fff;font-weight:700;transition:.2s}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:50;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:16px;background:#f0f0f2;color:#0b0b12;font-weight:700;transition:.2s}
 .okmsg{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--pri-soft);color:var(--pri-ink);font-weight:600}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.toast button{border:0;border-radius:999px;background:#fff;color:#1f1f1f;padding:6px 12px;font-weight:700}
+.toast button{border:0;border-radius:999px;background:#0b0b12;color:#f0f0f2;padding:6px 12px;font-weight:700}
 .auth{position:fixed;inset:0;z-index:40;overflow:auto;background:var(--side)}
 .authin{max-width:560px;margin:0 auto;padding:32px 16px 40px}
 .authin .logo{font-size:56px;padding:0}
@@ -233,13 +238,16 @@ function shade(h,p){const n=parseInt(h.slice(1),16),f=p<0?0:255,t=Math.abs(p);co
 function rr(g,s,ox=0,oy=0){let o='';g.forEach((row,y)=>{let x=0;while(x<row.length){const c=row[x];if(!c){x++;continue}let k=x;while(k<row.length&&row[k]===c)k++;o+=`<rect x="${ox+x*s}" y="${oy+y*s}" width="${(k-x)*s}" height="${s}" fill="${c}"/>`;x=k}});return o}
 const pxsvg=(g,s,label)=>`<svg class="px" width="${g[0].length*s}" height="${g.length*s}" viewBox="0 0 ${g[0].length*s} ${g.length*s}" ${label?`role="img" aria-label="${esc(label)}"`:'aria-hidden="true"'}>${rr(g,s)}</svg>`;
 const rows2g=(rows,pal)=>rows.map(r=>[...r].map(c=>pal[c]||null));
+const PEAS={"o": {"rows": ["..aaa..", ".aabaa.", "aabbbaa", "abcbcba", "adbbbda", ".accca.", "..aaa.."], "pal": {"a": "#7e62b3", "b": "#b48cff", "c": "#0b0b12", "d": "#ffd1e8"}}, "hungry": {"rows": ["....aaaaaa....", "..aaabbbbaaa..", ".aabbbbbbbbaa.", ".abcdbbbbcdba.", "aabccbbbbccbaa", "abbccbbbbccbba", "abebbbbbbbbeba", "abbbbddddbbbba", "abbbbccccbbbba", "aabbbccccbbbaa", ".abbbcffcbbba.", ".aabbcffcbbaa.", "..aaabbbbaaa..", "....aaaaaa...."], "pal": {"a": "#7e62b3", "b": "#b48cff", "c": "#0b0b12", "d": "#ffffff", "e": "#ffd1e8", "f": "#ffe94d"}}, "family": {"rows": ["......aaaa......", ".....aaaaaa.....", "....aabbbbaa....", "....abbbbbba....", "....abcbbcba....", "....abbbbbba....", "...aaabccbaaa...", ".aaabaaaaaabaaa.", ".abbbbaaaabbbba.", "aabbbbbaabbbbbaa", "abbcbbcabbcbbcba", "aabbbbbaabbbbbaa", ".abbccbaabbccba.", ".aaabaaaaaabaaa.", "...aaa....aaa..."], "pal": {"a": "#7e62b3", "b": "#b48cff", "c": "#0b0b12"}}};
+const peaSVG=(k,s)=>pxsvg(rows2g(PEAS[k].rows,PEAS[k].pal),s);
+const LOGO=()=>`n<span class="lo">${peaSVG('o',4)}</span>mhood`;
 
 /* ---------- avatar parts: 14 x 20 grid, every part a layer */
 const SKIN=['#f6d3b3','#f1c19a','#e0ac82','#c68a62','#8d5a3b'];
 const FUR=['#f39c32','#9aa0a8','#3d3d44','#f1e2c6','#b8743c'];
 const CREC=['#7dcc55','#9b7cf0','#4fb6e8','#f28cb1','#f5b301'];
-const HAIRC=['#1f1a17','#3b2a20','#6b4a2f','#b5562e','#e0b04a','#8a8fa8','#9d28c9','#2aa198'];
-const SHIRT=['#9d28c9','#f5b301','#2aa198','#2a5bd7','#3f9b3a','#f28cb1','#1f2a5c','#f08a24','#ffffff'];
+const HAIRC=['#1f1a17','#3b2a20','#6b4a2f','#b5562e','#e0b04a','#8a8fa8','#b48cff','#2aa198'];
+const SHIRT=['#b48cff','#f5b301','#2aa198','#2a5bd7','#3f9b3a','#f28cb1','#1f2a5c','#f08a24','#ffffff'];
 const PANTS=['#2f4a7a','#3b2a20','#5a3a6e','#24242a','#6b7a3a'];
 const HEAD_H=["..............","..............","..............","..............","....SSSSSS....","...SSSSSSSS...","...SSSSSSSS...","...SSSSSSSS...","...SSSSSSSS...","...SSSSSSSS...","...SSSSSSSS...","....SSSSSS....",".....SSSS....."];
 const HEAD_C=["..............","..............","..............","...F......F...","...FF....FF...","...FpF..FpF...","...FFFFFFFF...","..FFFFFFFFFF..","..FFFFFFFFFF..","..FFFFWWFFFF..","..FFFWWWWFFF..","...FFFFFFFF...","....FFFFFF...."];
@@ -282,7 +290,7 @@ function compose(a){
   const mp=a.mouth==='duz'?[[6,10],[7,10]]:a.mouth==='saskin'?[[6,10],[7,10],[6,11],[7,11]]:[[5,10],[6,11],[7,11],[8,10]];
   mp.forEach(([x,y])=>px(g,x,y+dy,M));
   if(a.sp==='insan'&&HAIR[a.hair])stampO(g,HAIR[a.hair],{H:HAIRC[a.hc]||HAIRC[0]});
-  if(HATS[a.hat])stampO(g,HATS[a.hat],{W:'#fff',w:'#d6d6d6',C:'#f5b301',c:'#c98a00',K:'#2a2a2a',k:'#9d28c9',R:'#e2482a',r:'#b8321c',G:'#f5c400',g:'#e2487a'});
+  if(HATS[a.hat])stampO(g,HATS[a.hat],{W:'#fff',w:'#d6d6d6',C:'#f5b301',c:'#c98a00',K:'#2a2a2a',k:'#b48cff',R:'#e2482a',r:'#b8321c',G:'#f5c400',g:'#e2487a'});
   if(GLASS[a.gl])stampO(g,GLASS[a.gl],{K:'#2a2a2a',D:'#1b1b1b',P:'#ff5c9a'});
   return g;
 }
@@ -306,7 +314,8 @@ const DISH={
  makarna:{n:'Makarna',bg:'#fff3cc',r:["..WWWWWWWW..",".WYyYYyYYyW.","WYYyRRRyYYYW","WyYYRRRYyYyW","WYyYYyYYYyYW",".WWWWWWWWWW.","..wwwwwwww..","............"],p:{W:'#fff',w:'#d3d9ea',Y:'#f3c34a',y:'#d9a420',R:'#d9412a'}}
 };
 for(const d of Object.values(DISH))d.g=rows2g(d.r,d.p);
-const dishBg=p=>p.photo?'#eee':(DISH[p.dish]||DISH.meyve).bg;
+const darkBg=h=>{const a=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),b=[11,11,18];return '#'+a.map((v,i)=>Math.round(v*.22+b[i]*.78).toString(16).padStart(2,'0')).join('')};
+const dishBg=p=>p.photo?'#15151f':darkBg((DISH[p.dish]||DISH.meyve).bg);
 const dishImg=(p,s)=>p.photo?`<img src="${esc(p.photo)}" alt="">`:pxsvg((DISH[p.dish]||DISH.meyve).g,s);
 function pixelate(src){return new Promise((res,rej)=>{const img=new Image();img.crossOrigin='anonymous';img.onload=()=>{try{const W=36,H=Math.max(14,Math.min(56,Math.round(W*img.height/img.width))),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H),a=d.data;for(let i=0;i<a.length;i+=4){for(let k=0;k<3;k++)a[i+k]=Math.round(Math.round(a[i+k]/255*5)/5*255);a[i+3]=255}x.putImageData(d,0,0);res(c.toDataURL('image/png'))}catch(e){rej(e)}};img.onerror=rej;img.src=src})}
 const pixCover=p=>!!(p.photo&&p.pixel&&p.cover==='pixel');
@@ -383,7 +392,7 @@ const BADGES=[
   {k:'laf',n:'Lafı bol',d:'20 yorum yaz',c:'#2aa198',v:s=>[s.mine.length,20],i:[".xxxxxx.","xxxxxxxx","xx.xx.xx","xxxxxxxx",".xxxxxx.","..xx....",".xx.....","........"]},
   {k:'seri',n:'Seri',d:'7 gün üst üste paylaş',c:'#f08a24',v:s=>[s.streak,7],i:["...x....","...xx...","..xxx.x.","..xxxxx.",".xxxxxxx",".xxx.xxx",".xx...xx","..xxxxx."]},
   {k:'gece',n:'Gece kuşu',d:'Gece 00.00 ile 04.00 arasında paylaş',c:'#1f2a5c',v:s=>[+s.night,1],i:["...xxx..","..xxx...",".xxx....",".xxx....",".xxx....",".xxxx...","..xxxxx.","...xxx.."]},
-  {k:'piksel',n:'Piksel ruhlu',d:'Akışta piksel görseli seç',c:'#9d28c9',v:s=>[+s.pix,1],i:["xx..xx..","xx..xx..","..xx..xx","..xx..xx","xx..xx..","xx..xx..","..xx..xx","..xx..xx"]},
+  {k:'piksel',n:'Piksel ruhlu',d:'Akışta piksel görseli seç',c:'#b48cff',v:s=>[+s.pix,1],i:["xx..xx..","xx..xx..","..xx..xx","..xx..xx","xx..xx..","xx..xx..","..xx..xx","..xx..xx"]},
   {k:'nohut',n:'Nohut sever',d:'Nohutlu 3 tarif paylaş',c:'#c9a65a',v:s=>[s.nohut,3],i:["........","..xxx...",".xxxxx..",".xxxxxx.",".xxxxxx.","..xxxxx.","...xxx..","........"]},
   {k:'chia',n:'Chia’cı',d:'Chialı 3 tarif paylaş',c:'#5a5a66',v:s=>[s.chia,3],i:[".x...x..","...x...x","x.....x.","..x.x...",".....x..","x..x...x","..x...x.",".x..x..."]},
   {k:'tahin',n:'Tahinci',d:'Tahinli 3 tarif paylaş',c:'#b97a3c',v:s=>[s.tahin,3],i:["...xx...","...xx...","..xxxx..",".xxxxxx.",".xxxxxx.","xxxxxxxx",".xxxxxx.","..xxxx.."]}];
@@ -493,12 +502,12 @@ function bubble(cx,top,p,uid){
   s+=p.photo?`<image href="${esc(p.pixel||p.photo)}" x="${cx-26}" y="${by+4}" width="52" height="36" preserveAspectRatio="xMidYMid slice" style="image-rendering:pixelated"/>`:rr((DISH[p.dish]||DISH.meyve).g,4,cx-24,by+6);
   return s+'</g>';
 }
-function addBubble(cx,top){const by=Math.max(2,top-52);return `<g data-act="share" role="button" tabindex="0" aria-label="Yemeğini paylaş"><rect x="${cx-28}" y="${by}" width="56" height="42" fill="#fff" opacity=".9" stroke="#2a2a2a" stroke-width="2" stroke-dasharray="4 4"/><rect x="${cx-2}" y="${by+10}" width="4" height="22" fill="#9d28c9"/><rect x="${cx-11}" y="${by+19}" width="22" height="4" fill="#9d28c9"/></g>`}
+function addBubble(cx,top){const by=Math.max(2,top-52);return `<g data-act="share" role="button" tabindex="0" aria-label="Yemeğini paylaş"><rect x="${cx-28}" y="${by}" width="56" height="42" fill="#fff" opacity=".9" stroke="#2a2a2a" stroke-width="2" stroke-dasharray="4 4"/><rect x="${cx-2}" y="${by+10}" width="4" height="22" fill="#b48cff"/><rect x="${cx-11}" y="${by+19}" width="22" height="4" fill="#b48cff"/></g>`}
 function person(u,cx,feet,s,nameY,nameSize){
   const g=compose(u.av),fr=g.findIndex(r=>r.some(Boolean)),x=cx-7*s,y=feet-20*s,top=y+fr*s,lp=postsOf(u.id)[0],mine=u.id===S.session;
   let o=`<rect x="${cx-5*s}" y="${feet-s}" width="${10*s}" height="${s*1.5}" fill="#000" opacity=".16"/><g data-prof="${esc(u.id)}" role="button" tabindex="0" aria-label="${esc(u.name)} profili"><rect x="${x}" y="${y}" width="${14*s}" height="${20*s}" fill="transparent"/>${rr(g,s,x,y)}</g>`;
   if(lp)o+=bubble(cx,top,lp);else if(mine)o+=addBubble(cx,top);
-  o+=`<text x="${cx}" y="${nameY}" text-anchor="middle" font-family="Pixelify Sans, monospace" font-size="${nameSize}" font-weight="700" fill="${mine?'#7f1ea6':'#1f1f1f'}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(mine?u.name+' (sen)':u.name)}</text>`;
+  o+=`<text x="${cx}" y="${nameY}" text-anchor="middle" font-family="Pixelify Sans, monospace" font-size="${nameSize}" font-weight="700" fill="${mine?'#9a6ef0':'#1f1f1f'}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(mine?u.name+' (sen)':u.name)}</text>`;
   return o;
 }
 function streetSVG(listIn){
@@ -515,7 +524,7 @@ function streetSVG(listIn){
 /* ---------- full pixel map */
 const TREE=[".....LLLLLL.....","...LLLLLLLLLL...","..LLLLLLLLLLLL..",".LLLLlLLLLLLLLL.",".LLLLLLLLLlLLLL.","LLLlLLLLLLLLLLLL","LLLLLLLLLLLLlLLL","LLLLLLlLLLLLLLLL",".LLLLLLLLLLLLLL.",".dLLLLLLLLLLLLd.","..dddLLLLLLddd..","....ddddddddd...","......TTTT......","......TTTT......","......TTTT......",".....TTTTTT....."];
 const TREE_G=rows2g(TREE,{L:'#4caf50',l:'#8ad96f',d:'#2f7d32',T:'#7a4a26'});
-function stallG(){const rows=[];for(let r=0;r<5;r++)rows.push([...Array(24)].map((_,c)=>Math.floor(c/3)%2?'W':'R').join(''));rows.push([...Array(24)].map((_,c)=>c%3===1?'.':Math.floor(c/3)%2?'W':'R').join(''));for(let r=0;r<4;r++)rows.push([...Array(24)].map((_,c)=>c===1||c===22?'T':'.').join(''));const pr='.T.rr.oo.gg.rr.oo.gg.T..';rows.push(pr,pr.replace(/r/g,'x').replace(/o/g,'O').replace(/g/g,'G'));rows.push('c'.repeat(24));for(let r=0;r<5;r++)rows.push((r===2?'k':'b').repeat(24));return rows2g(rows,{R:'#9d28c9',W:'#fff',T:'#5a3a22',r:'#e2482a',x:'#b8321c',o:'#f59a23',g:'#5fb84a',O:'#c76d14',G:'#3f8f33',c:'#c98a4f',b:'#9a6233',k:'#7a4a26'})}
+function stallG(){const rows=[];for(let r=0;r<5;r++)rows.push([...Array(24)].map((_,c)=>Math.floor(c/3)%2?'W':'R').join(''));rows.push([...Array(24)].map((_,c)=>c%3===1?'.':Math.floor(c/3)%2?'W':'R').join(''));for(let r=0;r<4;r++)rows.push([...Array(24)].map((_,c)=>c===1||c===22?'T':'.').join(''));const pr='.T.rr.oo.gg.rr.oo.gg.T..';rows.push(pr,pr.replace(/r/g,'x').replace(/o/g,'O').replace(/g/g,'G'));rows.push('c'.repeat(24));for(let r=0;r<5;r++)rows.push((r===2?'k':'b').repeat(24));return rows2g(rows,{R:'#b48cff',W:'#fff',T:'#5a3a22',r:'#e2482a',x:'#b8321c',o:'#f59a23',g:'#5fb84a',O:'#c76d14',G:'#3f8f33',c:'#c98a4f',b:'#9a6233',k:'#7a4a26'})}
 const STALL_G=stallG();
 const SPOTS=[[80,250],[200,250],[320,200],[430,250],[550,250],[70,500],[180,500],[290,500],[400,500],[510,500],[615,500]];
 const spotXY=i=>i<SPOTS.length?SPOTS[i]:[70+((i-SPOTS.length)%6)*109,620+Math.floor((i-SPOTS.length)/6)*120];
@@ -547,9 +556,9 @@ const curNav=()=>S.view==='profile'&&S.arg===S.session?'me':S.view==='avatar'?'m
 function renderShell(){
   const m=me(),c=curNav();
   const nav=(short)=>NAV.map(([k,t,i])=>`<button class="nav" data-go="${k}" ${c===k?'aria-current="page"':''}>${ic(i)}${short&&k==='book'?'Kitabım':t}</button>`).join('');
-  $('#side').innerHTML=`<button class="logo" data-go="feed">nomhood</button>${nav(false)}<div class="grow"></div><button class="btn pri wide" data-act="share">Paylaş</button>${m?`<button class="meRow" data-go="me">${head(m,38)}<span><b>${esc(m.name)}</b><span class="sub">Profilini gör</span></span></button>`:''}`;
+  $('#side').innerHTML=`<button class="logo" data-go="feed" aria-label="nomhood, akışa dön">${LOGO()}</button>${nav(false)}<div class="grow"></div><button class="btn pri wide" data-act="share">Paylaş</button>${m?`<button class="meRow" data-go="me">${head(m,38)}<span><b>${esc(m.name)}</b><span class="sub">Profilini gör</span></span></button>`:''}`;
   $('#tabs').innerHTML=nav(true);
-  $('#top').innerHTML=`<button class="logo" data-go="feed">nomhood</button><span class="grow"></span><button class="btn pri" data-act="share">Paylaş</button>${m?`<button class="meRow" style="padding:0" data-go="me" aria-label="Profilim">${head(m,40)}</button>`:''}`;
+  $('#top').innerHTML=`<button class="logo" data-go="feed" aria-label="nomhood, akışa dön">${LOGO()}</button><span class="grow"></span><button class="btn pri" data-act="share">Paylaş</button>${m?`<button class="meRow" style="padding:0" data-go="me" aria-label="Profilim">${head(m,40)}</button>`:''}`;
   renderRight();
 }
 function bookList(limit){
@@ -851,7 +860,7 @@ document.addEventListener('submit',e=>{
 /* ---------- sign in / sign up */
 function renderAuth(msg){
   const up=authMode==='signup';
-  $('#auth').innerHTML=`<div class="authin"><h1 class="logo">nomhood</h1><p style="margin:6px 0 0;font-size:18px">Ne pişirdiğini mahalleyle paylaş, beğendiğin tarifleri kitabına ekle.</p>
+  $('#auth').innerHTML=`<div class="authin"><div class="fam">${peaSVG('family',7)}</div><h1 class="logo" aria-label="nomhood">${LOGO()}</h1><p style="margin:6px 0 0;font-size:18px">Ne pişirdiğini mahalleyle paylaş, beğendiğin tarifleri kitabına ekle.</p>
   <div class="street" style="pointer-events:none" inert>${streetSVG(DEMO_USERS)}</div>
   <div class="acard"><div class="seg" role="group" aria-label="Giriş türü"><button data-mode="login" aria-pressed="${!up}">Giriş yap</button><button data-mode="signup" aria-pressed="${up}">Hesap oluştur</button></div>
   ${msg?`<p class="okmsg">${esc(msg)}</p>`:''}
