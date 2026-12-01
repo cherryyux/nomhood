@@ -46,7 +46,12 @@ svg.px{display:block;shape-rendering:crispEdges}
 .btn.wide{width:100%}
 .meRow{display:flex;align-items:center;gap:10px;padding:12px 6px 0;border:0;background:none;text-align:left}
 .ph{display:grid;place-items:center;overflow:hidden;border-radius:10px;background:#e6f1dc;flex:none}
-.main{overflow:auto;min-height:0}
+.main{overflow:auto;min-height:0;overscroll-behavior-y:contain}
+#ptr{position:fixed;left:50%;top:70px;z-index:40;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(-60px);pointer-events:none}
+#ptr svg{width:26px;height:auto}
+#ptr.spin svg{animation:ptrspin .8s steps(8) infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#ptr.spin svg{animation:none}}
 .col{max-width:680px;margin:0 auto;padding:24px 28px 48px}
 .col.wide{max-width:900px}
 .right{overflow:auto;padding:22px;background:var(--side);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
@@ -226,6 +231,7 @@ img.pix{image-rendering:crisp-edges;image-rendering:pixelated}
   <aside class="side" id="side"></aside>
   <header class="top" id="top"></header>
   <main class="main" id="main"></main>
+  <div id="ptr" aria-hidden="true"></div>
   <aside class="right" id="right"></aside>
   <nav class="tabs" id="tabs" aria-label="Ana menü"></nav>
 </div>
@@ -979,6 +985,18 @@ async function afterLogin(){
   if(!me()){onboard=true;draft={...randomAv(),name:s.name||'',bio:''};S.view='avatar';S.arg=null;render();$('#main').scrollTop=0}
   else{if(S.view==='avatar')S.view='feed';render()}
 }
+/* pull down at the top of the page to refresh */
+(function(){
+  const main=document.getElementById('main'),ptr=document.getElementById('ptr');let y0=null,dy=0,going=false;
+  const show=(d,anim)=>{ptr.style.transition=anim?'transform .2s,opacity .2s':'none';ptr.style.opacity=Math.min(1,d/50);ptr.style.transform=`translateY(${Math.min(d,90)-60}px) rotate(${d*3}deg)`};
+  main.addEventListener('touchstart',e=>{if(going||main.scrollTop>0||!modal.hidden||!me()){y0=null;return}y0=e.touches[0].clientY;dy=0;if(!ptr.innerHTML)ptr.innerHTML=peaSVG('o',4)},{passive:true});
+  main.addEventListener('touchmove',e=>{if(y0===null)return;dy=(e.touches[0].clientY-y0)*.5;if(dy<=0||main.scrollTop>0){show(0);return}show(dy)},{passive:true});
+  main.addEventListener('touchend',async()=>{if(y0===null)return;y0=null;
+    if(dy<60){show(0,true);return}
+    going=true;show(70,true);ptr.classList.add('spin');
+    try{await Promise.all([withTimeout(reload()),new Promise(r=>setTimeout(r,600))]);render(true)}catch(e){toast(trErr(e))}
+    ptr.classList.remove('spin');show(0,true);going=false;dy=0});
+})();
 async function quietRefresh(){
   if(!S.session||busy||!me()||S.view==='avatar')return;
   const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;
