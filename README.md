@@ -16,6 +16,7 @@ Komşuların ne pişirdiğini gördüğün, piksel avatarlı bir tarif paylaşı
 | `schema.sql` | Veritabanı tabloları, güvenlik kuralları ve örnek komşular |
 | `cizim.sql` | Fotoğraftan çizim seçeneği. Eski kurulumlarda bir kez çalıştır |
 | `ml/` | Tarayıcıda çalışan yemek tanıma modeli (fotoğraf sunucuya gitmez) |
+| `begeni.sql` | Beğeniler (kalp). Eski kurulumlarda bir kez çalıştır |
 | `yorumlar.sql` | Yorumlar tablosu. Eski kurulumlarda bir kez çalıştır (schema.sql zaten içeriyor) |
 
 ## Kurulum

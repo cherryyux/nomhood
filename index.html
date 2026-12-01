@@ -75,6 +75,16 @@ svg.px{display:block;shape-rendering:crispEdges}
 .bk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;font-size:14px;white-space:nowrap}
 .bk.on{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
 .bk svg{width:18px;height:18px}
+.acts{display:flex;align-items:center;gap:8px}
+.card .ct{flex-basis:100%}
+.card .acts{width:100%;justify-content:space-between;margin:-4px 0 -6px -10px}
+.lk{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 10px;border:0;border-radius:12px;background:none;color:var(--soft);font-weight:700;font-size:14px}
+.lk svg{width:22px;height:22px}
+.lk.on{color:var(--pri)}
+.lk:disabled{cursor:default}
+.lk.pop svg{animation:lkpop .35s ease-out}
+@keyframes lkpop{40%{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.lk.pop svg{animation:none}}
 .mine{font-size:14px;font-weight:700;color:var(--soft)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin-top:14px}
 .rc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);padding:0;text-align:left}
@@ -405,13 +415,14 @@ const DEMO_USERS=[
  {id:'kerem',name:'frostfruit',bio:'Akşamları bir fincan altın süt.',spot:8,av:AV({sp:'yaratik',tone:1,eyes:'iki',top:1,hat:'bere',mouth:'saskin'})}
 ];
 const DEMO_POSTS=[{"id": "p1", "uid": "deniz", "title": "Kakaolu Chia Pudingi", "dish": "puding", "m": 14, "saves": 23, "ing": ["3 yk chia tohumu", "1 yk öğütülmüş keten tohumu", "1 yk kakao", "1 su bardağı badem sütü", "1–2 hurma, doğranmış (ya da 1 tk pekmez)", "1 avuç donmuş yaban mersini", "1 avuç donmuş mango", "Yanına: 1 avuç kabak çekirdeği"], "steps": ["Chia, keten tohumu, kakao ve hurmayı bir kavanozda karıştır.", "Badem sütünü ekle ve iyice karıştır.", "5 dakika bekle, sonra bir kez daha karıştır; böylece topaklanmaz.", "Donmuş yaban mersini ve mangoyu üstüne koy, kapağını kapatıp buzdolabına kaldır.", "Sabah meyveler çözülüp kendi sosunu yapmış olur. Yanında kabak çekirdeğiyle ye."]}, {"id": "p2", "uid": "selin", "title": "Sıcak Kakaolu Chia Lapası", "dish": "lapa", "m": 1440, "saves": 64, "ing": ["1 avuç donmuş yaban mersini", "1 avuç donmuş mango", "1 yk su (komposto için)", "1 su bardağı badem sütü", "1–2 hurma, doğranmış", "3 yk chia tohumu", "1 yk öğütülmüş keten tohumu", "1 yk kakao", "½ tk tarçın", "¼ tk toz zencefil", "1 tutam kakule", "Yanına: 1 avuç kabak çekirdeği"], "steps": ["Küçük bir tencerede yaban mersini, mango ve suyu orta ateşte 3–4 dakika ısıt; meyveler yumuşayıp sos bırakınca ocaktan al.", "Başka bir tencerede badem sütünü ve hurmayı ısıt, kaynatma.", "Chia, keten, kakao, tarçın, zencefil ve kakuleyi ekle. Kısık ateşte sürekli karıştırarak 5 dakika, koyulaşana kadar pişir.", "Ocaktan al, 2 dakika dinlendir. Çok koyulaşırsa birkaç kaşık süt ekle.", "Kaseye al, kompostoyu üstüne dök. Yanında kabak çekirdeğiyle ılıkken ye."]}, {"id": "p3", "uid": "mert", "title": "Meyve ve Kuruyemiş", "dish": "meyve", "m": 60, "saves": 8, "ing": ["1 mandalina ya da kivi", "1 avuç ceviz ya da badem"], "steps": ["Mandalinayı soy ya da kiviyi dilimle.", "Yanına bir avuç ceviz ya da badem koy."]}, {"id": "p4", "uid": "zeynep", "title": "Nohutlu Avokado Ezmesi", "dish": "ezme", "m": 200, "saves": 55, "ing": ["1 olgun avokado", "1 avuç konserve nohut, süzülmüş", "½ limonun suyu", "1 tutam tuz", "İsteğe göre kimyon ya da pul biber", "Yanına: 1–2 haşlanmış pancar (vakumlu)", "Yanına: bol havuç, salatalık ve biber çubukları"], "steps": ["Avokadoyu bir kasede çatalla ez.", "Limon suyu ve tuzu ekleyip karıştır; istersen kimyon ya da pul biber serp.", "Nohutu ekle; bütün bırakabilir ya da hafifçe ezebilirsin.", "Pancarı dilimle, sebzeleri çubuk şeklinde doğra ve ezmeye batırarak ye."]}, {"id": "p5", "uid": "ayse", "title": "Kitchari", "dish": "kitchari", "m": 38, "saves": 41, "ing": ["1 su bardağı (200 g) kırmızı mercimek", "½ su bardağı (100 g) pirinç (basmati ya da baldo)", "1–2 havuç, küp doğranmış", "5 su bardağı (1 L) su", "1 yk hindistan cevizi yağı", "1 tk kimyon tohumu", "1 tk rezene tohumu", "1 tk zerdeçal", "1 yk taze zencefil, rendelenmiş", "¼ tk karabiber", "1 tk tuz", "2 avuç ıspanak ya da doğranmış kabak", "1 limon"], "steps": ["Mercimek ve pirinci süzgeçte, su berraklaşana kadar yıka.", "Tencerede yağı ısıt; kimyon ve rezene tohumlarını kokusu çıkana kadar kavur.", "Zerdeçal, zencefil ve karabiberi ekleyip 30 saniye karıştır.", "Mercimek, pirinç, havuç, su ve tuzu ekle. Kaynayınca altını kıs, ara ara karıştırarak 20 dakika pişir.", "Ispanak ya da kabağı ekle, 5 dakika daha pişir. Çok koyulaşırsa biraz sıcak su ekle.", "Tabağa al, üstüne limon sık."]}, {"id": "p6", "uid": "can", "title": "Nohut-Kinoa Kase", "dish": "kase", "m": 130, "saves": 30, "ing": ["½ su bardağı (100 g) kinoa", "250 ml su", "1 kutu konserve nohut, süzülmüş", "1 yk zeytinyağı", "½ tk kimyon", "½ tk pul biber", "1 tutam tuz", "1 salatalık", "1 avuç çeri domates", "1 avuç roka ya da ıspanak", "1 havuç, rendelenmiş", "2 yk kabak çekirdeği", "Sos: 2 yk tahin", "Sos: 1 limonun suyu", "Sos: 3 yk su, 1 tutam tuz"], "steps": ["Kinoayı süzgeçte iyice yıka, acılığı gider. Suyla tencereye koy; kaynayınca altını kıs, kapağı kapalı 15 dakika pişir ve 5 dakika demlendir.", "Bu arada tavada zeytinyağını ısıt; nohutu kimyon, pul biber ve tuzla 5 dakika çıtırlaşana kadar çevir.", "Tahin, limon suyu, su ve tuzu çırp; koyu olursa biraz daha su ekle.", "Salatalık ve domatesi doğra, havucu rendele, yeşillikleri yıka.", "Kaseye kinoa, nohut ve sebzeleri yerleştir. Üstüne sosu gezdir, kabak çekirdeği serp."]}, {"id": "p7", "uid": "elif", "title": "Pancarlı Maş Salatası", "dish": "mas", "m": 95, "saves": 17, "ing": ["½ su bardağı (100 g) kuru maş fasulyesi", "3 su bardağı su", "2 haşlanmış pancar (vakumlu)", "½ demet dereotu", "Sos: 2 yk tahin", "Sos: 1 yk zeytinyağı", "Sos: ½ limonun suyu", "Sos: 2–3 yk su, 1 tutam tuz"], "steps": ["Maş fasulyesini ayıklayıp yıka. Bol suda kaynat, sonra altını kısıp yumuşayana ama dağılmayana kadar 25–30 dakika pişir. Süz ve soğut.", "Pancarı küp küp doğra, dereotunu ince kıy.", "Tahin, zeytinyağı, limon suyu, su ve tuzu çırp; krem kıvamında olsun.", "Maş fasulyesi, pancar ve dereotunu bir kasede karıştır, sosu ekleyip harmanla."]}, {"id": "p8", "uid": "burak", "title": "Kremalı Pancar Çorbası", "dish": "pancar", "m": 300, "saves": 12, "ing": ["1 yk hindistan cevizi yağı", "1’er tk kimyon ve kişniş tohumu", "½ tk rezene tohumu", "½ tk toz zencefil", "3 orta boy çiğ pancar, küp doğranmış (400 g)", "1 havuç, doğranmış", "1 su bardağı (200 g) kırmızı mercimek", "6 su bardağı su", "1 tk tuz", "1 tutam karabiber", "Servis için: tahin, kabak çekirdeği, dereotu"], "steps": ["Tencerede yağı ısıt; kimyon, kişniş ve rezene tohumlarını kokusu çıkana kadar kavur. Toz zencefili ekleyip birkaç saniye karıştır; toz baharat çabuk yanar.", "Hemen yıkanmış mercimeği, pancarı, havucu, suyu ve tuzu ekle. Kaynayınca altını kıs, kapağı aralık bırakıp pancar yumuşayana kadar yaklaşık 25 dakika pişir.", "Blenderdan geçirip pürüzsüz hale getir. Çok koyu olursa biraz sıcak su ekle, karabiber serp.", "Kaselere böl; üstüne birer kaşık tahin gezdir, kabak çekirdeği ve dereotu serp."]}, {"id": "p9", "uid": "kerem", "title": "Altın Süt", "dish": "altin", "m": 25, "saves": 6, "ing": ["1 su bardağı bitkisel süt (badem, yulaf ya da soya)", "½ tk zerdeçal", "Birkaç dilim taze zencefil (ya da ¼ tk toz)", "½ tk tarçın", "1 tutam karabiber", "İsteğe göre 1 tk pekmez"], "steps": ["Sütü küçük bir cezvede ısıt, kaynatma.", "Zerdeçal, zencefil, tarçın ve karabiberi ekle; çırparak 2–3 dakika ısıt.", "Fincana süz, istersen pekmezle tatlandır."]}];
+const DEMO_LIKES={deniz:['p5','p2','p8'],ayse:['p1','p4','p7','p6'],mert:['p5','p9'],elif:['p1','p2','p5'],can:['p5','p8','p4'],zeynep:['p1','p6'],burak:['p2','p5'],selin:['p1','p7','p8'],kerem:['p5','p4']};
 const DEMO_COMMENTS=[['p5','mert','Dün akşam yaptım, limonu bol sıktım. Çok iyi oldu.',30],['p5','elif','Rezene yoksa ne koyayım?',26],['p5','ayse','Rezenesiz de olur, kimyonu biraz arttır.',21],['p2','can','Kakuleyi ilk kez denedim, çok yakıştı.',300],['p4','burak','Pancarla birlikte çok iyi gidiyor.',110],['p8','zeynep','Kışın her hafta yapıyorum bunu.',150],['p1','selin','Mango yerine çilek de oluyor.',9]];
 const DEMO_BOOK={deniz:['p5','p9'],ayse:['p7','p8'],mert:['p1','p6'],elif:['p5'],can:['p1','p4','p2'],zeynep:['p7','p9'],burak:['p5'],selin:['p3'],kerem:['p1']};
 
 
 /* ---------- data: one in-memory cache filled from the backend */
 const S={session:null,view:'feed',arg:null,bookTab:'all',profTab:'posts',bq:''};
-const DB={profiles:[],posts:[],books:[],comments:[],noCom:false};
+const DB={profiles:[],posts:[],books:[],comments:[],likes:[],noCom:false,noLike:false};
 let tmpArt=null,artManual=false,artDets=null,artTok=0,artBusy=false;
 let draft=null,onboard=false,tmpPhoto=null,tmpPixel=null,editId=null,keepPhoto=null,keepPixel=null,authMode='signup',busy=false,modalPid=null;
 const me=()=>DB.profiles.find(p=>p.id===S.session)||null;
@@ -427,6 +438,8 @@ const bookOf=uid=>[...postsOf(uid).map(p=>({p,own:true})),...addedOf(uid).map(po
 const inBook=pid=>{const m=me();return !!m&&(addedOf(m.id).includes(pid)||postById(pid)?.uid===m.id)};
 const bookCount=p=>DB.books.filter(b=>b.post_id===p.id).length;
 function gen(n){const l=n.toLocaleLowerCase('tr'),yi=/[^aeıioöuü]y$/.test(l),v=yi?'i':[...l].reverse().find(c=>'aeıioöuü'.includes(c))||'e',end=yi||'aeıioöuü'.includes(l.slice(-1));return n+'’'+(end?'n':'')+({a:'ın',ı:'ın',e:'in',i:'in',o:'un',u:'un',ö:'ün',ü:'ün'}[v])}
+const likeCount=pid=>DB.likes.filter(l=>l.post_id===pid).length;
+const liked=pid=>{const m=me();return !!m&&DB.likes.some(l=>l.post_id===pid&&l.user_id===m.id)};
 const commentsOf=pid=>DB.comments.filter(c=>c.pid===pid).sort((a,b)=>a.t-b.t);
 const meta=p=>{const n=commentsOf(p.id).length;return [p.ing.length?`${p.ing.length} malzeme`:'',p.steps.length?`${p.steps.length} adım`:'',`${bookCount(p)} kişinin kitabında`,n?`${n} yorum`:''].filter(Boolean).join(', ')};
 
@@ -446,7 +459,8 @@ function statsOf(uid){
   const authors=new Set(DB.books.filter(b=>b.user_id===uid).map(b=>postById(b.post_id)?.uid).filter(a=>a&&a!==uid)).size;
   const days=[...new Set(ps.map(p=>dayNo(p.t)))].sort((a,b)=>a-b);let run=0,best=0;days.forEach((d,i)=>{run=i&&d===days[i-1]+1?run+1:1;best=Math.max(best,run)});
   const withIng=w=>ps.filter(p=>p.ing.some(i=>i.toLocaleLowerCase('tr').includes(w))).length;
-  const nom=ps.length*10+saved.length*5+recv.length*2+talked;
+  const hearts=DB.likes.filter(l=>pids.has(l.post_id)&&l.user_id!==uid).length;
+  const nom=ps.length*10+saved.length*5+recv.length*2+talked+hearts;
   return {ps,saved,recv,mine,nom,lv:levelOf(nom),topSaved:Math.max(0,...Object.values(perPost)),authors,streak:best,
     night:ps.some(p=>new Date(p.t).getHours()<4),pix:ps.some(pixCover),nohut:withIng('nohut'),chia:withIng('chia'),tahin:withIng('tahin')};
 }
@@ -469,7 +483,7 @@ function badgeSVG(b,on,s=4){
   return pxsvg(g,s,b.n);
 }
 const upsertProfile=p=>{const i=DB.profiles.findIndex(x=>x.id===p.id);if(i<0)DB.profiles.push(p);else DB.profiles[i]=p};
-async function reload(){const d=await api.loadAll();DB.profiles=d.profiles;DB.posts=d.posts;DB.books=d.books;DB.comments=d.comments||[];DB.noCom=!!d.noCom}
+async function reload(){const d=await api.loadAll();DB.profiles=d.profiles;DB.posts=d.posts;DB.books=d.books;DB.comments=d.comments||[];DB.noCom=!!d.noCom;DB.likes=d.likes||[];DB.noLike=!!d.noLike}
 
 /* ---------- backend: Supabase when config.js has keys, otherwise a local test mode in this browser */
 const CFG=window.NOMHOOD||{};
@@ -506,8 +520,8 @@ function supaApi(){
     async signIn(email,password){const {error}=await sb.auth.signInWithPassword({email,password});if(error)throw error},
     async signOut(){await sb.auth.signOut()},
     async loadAll(){
-      const [p,q,b,c]=await Promise.all([sb.from('profiles').select('*'),sb.from('posts').select('*').order('created_at',{ascending:false}).limit(500),sb.from('book_entries').select('user_id,post_id'),sb.from('comments').select('id,post_id,user_id,body,created_at').order('created_at',{ascending:true}).limit(5000)]);
-      return {profiles:ok(p).map(fromProfile),posts:ok(q).map(fromPost),books:ok(b),comments:c.error?[]:c.data.map(fromComment),noCom:!!c.error};
+      const [p,q,b,c,l]=await Promise.all([sb.from('profiles').select('*'),sb.from('posts').select('*').order('created_at',{ascending:false}).limit(500),sb.from('book_entries').select('user_id,post_id'),sb.from('comments').select('id,post_id,user_id,body,created_at').order('created_at',{ascending:true}).limit(5000),sb.from('likes').select('user_id,post_id')]);
+      return {profiles:ok(p).map(fromProfile),posts:ok(q).map(fromPost),books:ok(b),comments:c.error?[]:c.data.map(fromComment),noCom:!!c.error,likes:l.error?[]:l.data,noLike:!!l.error};
     },
     async createProfile(id,f){return fromProfile(ok(await sb.from('profiles').upsert({id,name:f.name,bio:f.bio,av:f.av}).select().single()))},
     async updateProfile(id,f){return fromProfile(ok(await sb.from('profiles').update({name:f.name,bio:f.bio,av:f.av}).eq('id',id).select().single()))},
@@ -518,6 +532,8 @@ function supaApi(){
     async removeBook(uid,pid){ok(await sb.from('book_entries').delete().eq('user_id',uid).eq('post_id',pid))},
     async addComment(uid,pid,body){return fromComment(ok(await sb.from('comments').insert({user_id:uid,post_id:pid,body}).select().single()))},
     async deleteComment(id){ok(await sb.from('comments').delete().eq('id',id))},
+    async addLike(uid,pid){ok(await sb.from('likes').insert({user_id:uid,post_id:pid}))},
+    async removeLike(uid,pid){ok(await sb.from('likes').delete().eq('user_id',uid).eq('post_id',pid))},
     async uploadPhoto(uid,dataUrl){const png=dataUrl.startsWith('data:image/png'),blob=await (await fetch(dataUrl)).blob(),path=`${uid}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${png?'png':'jpg'}`;ok(await sb.storage.from('photos').upload(path,blob,{contentType:png?'image/png':'image/jpeg'}));return sb.storage.from('photos').getPublicUrl(path).data.publicUrl},
     onSignedOut(fn){sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')fn()})}
   };
@@ -530,6 +546,7 @@ function localApi(){
     profiles:DEMO_USERS.map(u=>({id:u.id,name:u.name,bio:u.bio,av:u.av,spot:u.spot,demo:true})),
     posts:DEMO_POSTS.map(p=>({id:p.id,uid:p.uid,title:p.title,dish:p.dish,photo:null,ing:p.ing,steps:p.steps,t:now-p.m*60000})),
     books:Object.entries(DEMO_BOOK).flatMap(([u,ps])=>ps.map(p=>({user_id:u,post_id:p})))};save()}
+  if(!st.likes){st.likes=Object.entries(DEMO_LIKES).flatMap(([u,ps])=>ps.map(p=>({user_id:u,post_id:p}))).filter(l=>st.posts.some(p=>p.id===l.post_id));save()}
   if(!st.comments){const now=Date.now();st.comments=DEMO_COMMENTS.map(([pid,uid,body,m],i)=>({id:'c'+i,pid,uid,body,t:now-m*60000})).filter(c=>st.posts.some(p=>p.id===c.pid));save()}
   for(const u of DEMO_USERS){const p=st.profiles.find(p=>p.id===u.id);if(p)Object.assign(p,{name:u.name,bio:u.bio,av:u.av,demo:true})}
   const dupName=(n,id)=>st.profiles.some(p=>p.id!==id&&p.name.toLocaleLowerCase('tr')===n.toLocaleLowerCase('tr'));
@@ -539,17 +556,19 @@ function localApi(){
     async signUp(email,password,name){await wait();if(password.length<6)throw new Error('Password should be at least 6 characters');if(Object.values(st.accounts).some(a=>a.email===email))throw new Error('User already registered');const id='u'+newId();st.accounts[id]={id,email,name};st.session=id;save();return {needsConfirm:false}},
     async signIn(email){await wait();const a=Object.values(st.accounts).find(a=>a.email===email);if(!a)throw new Error('Invalid login credentials');st.session=a.id;save()},
     async signOut(){st.session=null;save()},
-    async loadAll(){await wait();return clone({profiles:st.profiles,posts:[...st.posts].sort((a,b)=>b.t-a.t).map(p=>({...p,ing:tidy(p.ing),steps:tidy(p.steps)})),books:st.books,comments:st.comments})},
+    async loadAll(){await wait();return clone({profiles:st.profiles,posts:[...st.posts].sort((a,b)=>b.t-a.t).map(p=>({...p,ing:tidy(p.ing),steps:tidy(p.steps)})),books:st.books,comments:st.comments,likes:st.likes})},
     async createProfile(id,f){await wait();if(dupName(f.name,id))throw new Error('duplicate key profiles_name_lower');const p={id,name:f.name,bio:f.bio,av:f.av,spot:Math.max(-1,...st.profiles.map(p=>p.spot))+1};st.profiles.push(p);save();return clone(p)},
     async updateProfile(id,f){await wait();if(dupName(f.name,id))throw new Error('duplicate key profiles_name_lower');const p=st.profiles.find(p=>p.id===id);Object.assign(p,{name:f.name,bio:f.bio,av:f.av});save();return clone(p)},
     async addPost(uid,f){await wait();const p={id:'m'+newId(),uid,title:f.title,dish:f.dish,photo:f.photo||null,pixel:f.pixel||null,cover:f.cover||'photo',ing:f.ing,steps:f.steps,t:Date.now()};st.posts.push(p);save();return clone(p)},
     async updatePost(id,f){await wait();const p=st.posts.find(p=>p.id===id);Object.assign(p,{title:f.title,dish:f.dish,photo:f.photo||null,pixel:f.pixel||null,cover:f.cover||'photo',ing:f.ing,steps:f.steps});save();return clone(p)},
-    async deletePost(id){await wait();st.posts=st.posts.filter(p=>p.id!==id);st.books=st.books.filter(b=>b.post_id!==id);st.comments=st.comments.filter(c=>c.pid!==id);save()},
+    async deletePost(id){await wait();st.posts=st.posts.filter(p=>p.id!==id);st.books=st.books.filter(b=>b.post_id!==id);st.comments=st.comments.filter(c=>c.pid!==id);st.likes=st.likes.filter(l=>l.post_id!==id);save()},
     async addBook(uid,pid){await wait();if(!st.books.some(b=>b.user_id===uid&&b.post_id===pid))st.books.push({user_id:uid,post_id:pid});save()},
     async removeBook(uid,pid){await wait();st.books=st.books.filter(b=>!(b.user_id===uid&&b.post_id===pid));save()},
     async uploadPhoto(uid,dataUrl){return dataUrl},
     async addComment(uid,pid,body){await wait();const c={id:'c'+newId(),pid,uid,body,t:Date.now()};st.comments.push(c);save();return clone(c)},
-    async deleteComment(id){await wait();st.comments=st.comments.filter(c=>c.id!==id);save()}
+    async deleteComment(id){await wait();st.comments=st.comments.filter(c=>c.id!==id);save()},
+    async addLike(uid,pid){await wait();if(!st.likes.some(l=>l.user_id===uid&&l.post_id===pid))st.likes.push({user_id:uid,post_id:pid});save()},
+    async removeLike(uid,pid){await wait();st.likes=st.likes.filter(l=>!(l.user_id===uid&&l.post_id===pid));save()}
   };
 }
 const api=REAL?supaApi():localApi();
@@ -639,12 +658,14 @@ function renderRight(){
 }
 
 /* ---------- views */
+const HEART=on=>`<svg viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.6 8.4 3.4 5 6.8 5c2.1 0 3.5 1.2 5.2 3 1.7-1.8 3.1-3 5.2-3 3.4 0 5.2 3.4 4.1 6.3-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>`;
+const likeBtn=(p,own)=>{if(DB.noLike)return '';const on=liked(p.id),n=likeCount(p.id);return `<button class="lk${on?' on':''}" data-like="${esc(p.id)}" aria-pressed="${on}" aria-label="${own?'Beğeni sayısı':on?'Beğeniyi geri al':'Beğen'}" ${own?'disabled':''}>${HEART(on||(own&&n>0))}<span>${n||''}</span></button>`};
 const bookBtn=(p,on)=>`<button class="bk${on?' on':''}" data-book="${esc(p.id)}" aria-pressed="${on}">${BM}${on?'Kitabında':'Kitabıma ekle'}</button>`;
 function card(p){
   const u=userById(p.uid),m=me(),own=m&&p.uid===m.id;
   return `<article class="card"><div class="ch"><button class="who" data-prof="${esc(u.id)}">${head(u,40)}<span><b>${esc(u.name)}</b><span class="sub">${ago(age(p))}</span></span></button></div>
   ${(()=>{const k=coverKind(p),ph=k==='photo'||k==='pixel';return `<button class="cimg${ph?' pbox':''}" style="background:${ph?'#15151a':dishBg(p)}" data-open="${esc(p.id)}" aria-label="${esc(p.title)} tarifini aç">${ph?photoImgs(p,k==='pixel'):dishImg(p,11)}</button>`})()}
-  <div class="cb"><div class="ct"><button class="tt" data-open="${esc(p.id)}">${esc(p.title)}</button><small>${meta(p)}</small></div>${own?'<span class="mine">Senin tarifin</span>':bookBtn(p,inBook(p.id))}</div></article>`;
+  <div class="cb"><div class="ct"><button class="tt" data-open="${esc(p.id)}">${esc(p.title)}</button><small>${meta(p)}</small></div><div class="acts">${likeBtn(p,own)}${own?'<span class="mine">Senin tarifin</span>':bookBtn(p,inBook(p.id))}</div></div></article>`;
 }
 const tile=(p,by)=>`<button class="rc" data-open="${esc(p.id)}"><span class="im" style="background:${dishBg(p)}">${dishImg(p,7)}</span><span class="tx"><b>${esc(p.title)}</b><small>${by}</small></span></button>`;
 const V={
@@ -676,7 +697,7 @@ const V={
   },
   rank(){
     const list=users().map(u=>({u,s:statsOf(u.id)})).sort((a,b)=>b.s.nom-a.s.nom||a.u.name.localeCompare(b.u.name,'tr'));
-    return `<div class="col"><h1 class="vt">Sıralama</h1><p class="note" style="margin-top:6px">Tarif paylaşmak 10 nom, tarifinin bir kitaba girmesi 5, tarifine gelen her yorum 2, başkasının tarifine yorum yazmak 1 nom.</p>
+    return `<div class="col"><h1 class="vt">Sıralama</h1><p class="note" style="margin-top:6px">Tarif paylaşmak 10 nom, tarifinin bir kitaba girmesi 5, tarifine gelen her yorum 2, her beğeni 1, başkasının tarifine yorum yazmak 1 nom.</p>
     <div style="margin-top:14px">${list.map(({u,s},i)=>`<button class="rk${u.id===S.session?' you':''}" data-prof="${esc(u.id)}"><span class="n">${i+1}</span>${head(u,40)}<span><b>${esc(u.name)}</b><span class="sub">${LEVELS[s.lv][1]}, ${earned(s).length} rozet</span></span><span class="pts">${s.nom} nom</span></button>`).join('')}</div>
     <h2 class="st" style="margin-top:28px">Seviyeler</h2><ul class="lvls">${LEVELS.map(([n,t,it])=>`<li><b>${t}</b><span>${n} nom${it?`, açar: ${ITEM_NAME[it]}`:''}</span></li>`).join('')}</ul></div>`;
   },
@@ -770,7 +791,7 @@ function recipeHTML(id){
   const fig=k=>k==='art'?`<figure class="art" style="background:${artBg(art)}">${artSVG(art,14)}<figcaption>Çizim</figcaption></figure>`:`<figure>${photoImgs(p,k==='pixel')}<figcaption>${k==='pixel'?'Piksel':'Fotoğraf'}</figcaption></figure>`;
   return `${kinds.length>1?`<div class="duo" style="--n:${kinds.length}">${kinds.map(fig).join('')}</div>`:`<div class="hero${p.photo?' pbox':''}" style="background:${p.photo?'#15151a':dishBg(p)}">${p.photo?photoImgs(p):dishImg(p,15)}</div>`}<h2>${esc(p.title)}</h2>
   <button class="who" data-prof="${esc(u.id)}">${head(u,40)}<span><b>${esc(u.name)}</b><span class="sub">${ago(age(p))}</span></span></button>
-  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px">${own?'<span class="mine">Senin tarifin, kitabında</span>':bookBtn(p,inBook(p.id))}<span class="sub" style="font-size:14px">${bookCount(p)} kişinin kitabında</span></div>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px">${likeBtn(p,own)}${own?'<span class="mine">Senin tarifin, kitabında</span>':bookBtn(p,inBook(p.id))}<span class="sub" style="font-size:14px">${bookCount(p)} kişinin kitabında</span></div>
   ${p.ing.length?`<h3>Malzemeler</h3><ul class="ing">${p.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}
   ${p.steps.length?`<h3>Yapılışı</h3><ol class="steps">${p.steps.map(i=>`<li>${esc(i)}</li>`).join('')}</ol>`:''}
   ${own?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px"><button class="btn pri" data-edit="${esc(p.id)}">Düzenle</button><button class="btn ghost" data-del="${esc(p.id)}">Paylaşımı sil</button></div>`:''}
@@ -830,6 +851,14 @@ function toast(msg,undo){
 
 /* ---------- actions (cache updates first, then the backend; rolled back on error) */
 function refreshUI(pid){render(true);if(!modal.hidden&&modalPid&&modalPid===pid){const dr=$('#c-body')?.value||'',foc=document.activeElement?.id==='c-body',sh=modal.querySelector('.sheet'),sc=sh.scrollTop;mc.innerHTML=recipeHTML(pid);sh.scrollTop=sc;const t2=$('#c-body');if(t2){t2.value=dr;if(foc)t2.focus()}}}
+async function toggleLike(pid,btn){
+  const m=me();if(!m||postById(pid)?.uid===m.id)return;
+  const has=liked(pid);
+  const set=on=>{DB.likes=DB.likes.filter(l=>!(l.user_id===m.id&&l.post_id===pid));if(on)DB.likes.push({user_id:m.id,post_id:pid});refreshUI(pid)};
+  set(!has);if(!has)document.querySelectorAll(`[data-like="${CSS.escape(pid)}"]`).forEach(b=>b.classList.add('pop'));
+  try{if(has)await withTimeout(api.removeLike(m.id,pid));else await withTimeout(api.addLike(m.id,pid))}
+  catch(e){set(has);toast(trErr(e))}
+}
 async function toggleBook(pid){
   const m=me();if(!m)return;
   const has=DB.books.some(b=>b.user_id===m.id&&b.post_id===pid);
@@ -893,7 +922,7 @@ async function logout(){
 }
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-prof],[data-open],[data-book],[data-act],[data-del],[data-delc],[data-edit],[data-bt],[data-pt2],[data-av],[data-mode]');
+  const t=e.target.closest('[data-go],[data-prof],[data-open],[data-like],[data-book],[data-act],[data-del],[data-delc],[data-edit],[data-bt],[data-pt2],[data-av],[data-mode]');
   if(!t)return;const d=t.dataset;
   if(d.mode){authMode=d.mode;renderAuth();return}
   if(!me()&&!(onboard&&(d.av||d.act==='random'||d.act==='saveav')))return;
@@ -901,6 +930,7 @@ document.addEventListener('click',e=>{
   else if(d.prof){S.profTab=d.pt||'posts';go('profile',d.prof)}
   else if(d.edit){const p=postById(d.edit);if(p&&p.uid===S.session)openShare(p)}
   else if(d.open)openRecipe(d.open);
+  else if(d.like)toggleLike(d.like);
   else if(d.book)toggleBook(d.book);
   else if(d.del)delPost(d.del);
   else if(d.delc)delComment(d.delc);
